@@ -26,8 +26,8 @@ export const legalContentEn: LegalContent = {
             kind: 'definitions', items: [
               { label: 'Publisher', value: [`${editor.name} - individual entrepreneur (French legal status: ${editor.status}), operating under the French micro-enterprise regime`] },
               { label: 'Registration', value: ['Liberal professional activity registered with the French National Business Register (Registre national des entreprises, RNE), exempt from registration with the French Trade and Companies Register (RCS).'] },
-              { label: 'SIREN', value: [editor.siren] },
-              { label: 'SIRET', value: [editor.siret] },
+              { label: 'SIREN (French business identifier)', value: [editor.siren] },
+              { label: 'SIRET (French establishment identifier)', value: [editor.siret] },
               { label: 'VAT', value: ['VAT not applicable under Article 293 B of the French General Tax Code (CGI) - French small-business VAT exemption (franchise en base de TVA).'] },
               ...(editor.address ? [{ label: 'Publisher address', value: [editor.address] }] : []),
               ...(editor.phone ? [{ label: 'Publisher phone', value: [{ kind: 'link' as const, label: editor.phone, href: `tel:${editor.phone}` }] }] : []),

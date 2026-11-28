@@ -38,8 +38,8 @@ export const experienceCopyEn = {
   },
   'sci-dine-stage': {
     role: 'Software engineer and technical project lead',
-    periodLabel: 'Licence professionnelle internship - July 13 to September 4, 2026',
-    context: 'SCI DINE tracked properties, leases, payments, and arrears manually across several entities and landlord statuses, including SCI, SARL, SAS, and LMNP. Issuing rent receipts and receipts for partial payments added administrative work, with rules to follow for leases covered by the French law of July 6, 1989.',
+    periodLabel: 'French professional bachelor\'s degree (Licence professionnelle) internship - July 13 to September 4, 2026',
+    context: 'SCI DINE tracked properties, leases, payments, and arrears manually across several French entities and landlord statuses, including SCI property companies, SARL and SAS companies, and LMNP furnished-rental status. Issuing rent receipts and receipts for partial payments added administrative work, with rules to follow for leases covered by the French law of July 6, 1989.',
     responsibilityAndMethod: 'Over eight weeks, I scoped and built the GestImmo MVP end to end, from Figma mockups to acceptance testing with the manager, who was the product pilot customer. I wrote specifications and a plan (SPECS.md and PLAN.md), organized weekly sprints in Linear, and used TDD to protect accounting and document rules. Regular discussions with the manager guided priorities and approvals; contributions from coding agents were reviewed and checked by tests.',
     outcome: 'The MVP was deployed as a restricted-access Private Alpha for the manager to test. It brings multi-profile property management together and makes payment tracking and document issuance more reliable. This first version also provides a foundation for a potential SaaS product.',
     highlights: [
@@ -55,7 +55,7 @@ export const experienceCopyEn = {
   },
   'dt-compagnie-stage': {
     role: 'Full-stack developer and DevOps engineer',
-    periodLabel: 'Final Licence professionnelle internship - February 23 to May 29, 2026',
+    periodLabel: 'Final professional bachelor\'s internship - February 23 to May 29, 2026',
     context: 'In textile branding and DTF printing, manual pricing limited the team to handling only three or four out of ten quote requests. Budget constraints called for taking over an unfinished WooCommerce store rather than starting from scratch.',
     responsibilityAndMethod: 'As the sole full-stack developer, I took over the unfinished store and its service accounts, then automated catalog preparation and several production, delivery, and B2B sales tasks. Budget limits, changing supplier data, and a risk found in a third-party tool led me to adjust the original choices. I then organized the foundation with Roots Bedrock and Docker, covered critical business rules with TDD tests in PestPHP, and used AI tooling through MCP under supervision. I documented the decisions, made a video tutorial, and trained the workshop team before the September launch.',
     outcome: 'The team has a more structured e-commerce flow and production tools, along with the guidance needed to use them.',
@@ -72,7 +72,7 @@ export const experienceCopyEn = {
   },
   'sarl-james-stage': {
     role: 'Backend developer',
-    periodLabel: 'BTS SIO internship - January 27 to March 21, 2025 - remote',
+    periodLabel: 'BTS SIO (French two-year IT diploma) internship - January 27 to March 21, 2025 - remote',
     context: 'For a property management business, the agency needed an initial server-side component to centralize landlords, tenants, and documents for future interfaces.',
     responsibilityAndMethod: 'Working entirely remotely, I independently built a REST API with Node.js, Express, and PostgreSQL. I validated incoming data, secured role-based access with JWT, limited abusive requests, and automated the generation of lease and rent receipt PDFs. Docker Compose made the development environment reproducible. The scope was strictly backend, providing a foundation for future mobile and desktop interfaces.',
     outcome: 'The API provided an initial technical foundation for future property management interfaces.',

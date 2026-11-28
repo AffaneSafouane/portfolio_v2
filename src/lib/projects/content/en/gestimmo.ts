@@ -10,7 +10,7 @@ export const gestimmoEn = {
       ['Manage properties, tenants, residential or commercial leases, images and occupancy.', 'Record payments, allocate them chronologically or to a selected period, and track partial payments, arrears and credits.', 'Generate payment notices, partial payment receipts and rent receipts according to the amount covered, then download or email them.'],
     ] },
     { title: 'Context and my role', blocks: [
-      'I developed the application independently during a Licence professionnelle internship, from gathering requirements and designing Figma mockups to data modeling, implementation, tests and acceptance discussions. The initial request concerned several SCI entities and companies managed from one account, with rules varying by lease.',
+      'I developed the application independently during an internship in my French professional bachelor\'s degree (Licence professionnelle), from gathering requirements and designing Figma mockups to data modeling, implementation, tests and acceptance discussions. The initial request concerned several SCI property companies and other entities managed from one account, with rules varying by lease.',
       ['A partial payment produces an acknowledgment; a full rent receipt is issued only when the period is covered. Documents separate rent from service charge provisions.', 'Each user selects an active landlord profile; every protected operation checks the session and whether the property, lease or document belongs to that profile.', 'Correcting a lease must not erase a payment or rewrite accounting history. Sending a payment notice alone does not count as payment.'],
     ] },
     { title: 'System architecture', blocks: [

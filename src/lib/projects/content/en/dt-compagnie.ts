@@ -2,7 +2,7 @@ import type { TranslatedProject } from './types';
 
 export const dtCompagnieEn = {
   title: 'DT Compagnie - Textile e-commerce and DTF customization',
-  summary: 'A WooCommerce platform developed at a company during my Licence professionnelle. I took over an existing build, integrated textile customization and automated production and delivery rules.',
+  summary: 'A WooCommerce platform developed at a company during my professional bachelor\'s degree. I took over an existing build, integrated textile customization and automated production and delivery rules.',
   lead: 'A store for custom textiles and DTF transfer sheets that turns manual quote requests into an ordering and production workflow.',
   sections: [
     { title: 'Purpose and features', blocks: [
@@ -10,7 +10,7 @@ export const dtCompagnieEn = {
       ['Customize up to five areas of a garment with a live preview and export production files at 300 DPI.', 'Compose long DTF transfer sheets and send usable files to the workshop.', 'Calculate packaging and delivery rates from weight, volume and length, then generate B2B invoices with SIRET and VAT checks.'],
     ] },
     { title: 'Context and my role', blocks: [
-      'I was the sole full-stack developer on this company project during my Licence professionnelle. I took over an unfinished WooCommerce build, designed the catalog and initial automations in spring 2026, then reworked the technical foundation, added tests and supported the September launch. I also wrote documentation, trained the workshop team and maintained the product as it evolved.',
+      'I was the sole full-stack developer on this company project during my French professional bachelor\'s degree (Licence professionnelle). I took over an unfinished WooCommerce build, designed the catalog and initial automations in spring 2026, then reworked the technical foundation, added tests and supported the September launch. I also wrote documentation, trained the workshop team and maintained the product as it evolved.',
       'Budget and schedule required commercial plugins alongside custom rules missing from the standard product. A critical vulnerability led us to remove Fancy Product Designer and switch to Lumise. The final site runs on Hostinger shared hosting with Cloudflare and LiteSpeed Cache; deployments are still manual, without a CI/CD pipeline.',
     ] },
     { title: 'System architecture', blocks: [
