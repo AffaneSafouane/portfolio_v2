@@ -40,3 +40,48 @@ export const monitoringReferences = [
   { name: 'Superhuman AI Archive', url: 'https://www.superhuman.ai/archive', kind: 'Ressource complémentaire' },
   { name: 'Archives Sloth Bytes', url: 'https://www.slothbytes.dev/archive', kind: 'Ressource complémentaire' },
 ] as const;
+
+export type MonitoringLocale = 'fr' | 'en';
+
+const monitoringSectionsEn: readonly { id: (typeof monitoringSections)[number]['id']; title: string; paragraphs: readonly string[] }[] = [
+  {
+    id: 'veille-technologique',
+    title: 'Technology monitoring in software and web development',
+    paragraphs: [
+      'Technology monitoring means following changes in tools and practices to understand what could improve a product. Web languages, platforms and methods keep evolving, but an announcement alone is not enough reason to adopt them.',
+      'I find topics through feeds, newsletters and videos, then focus on those relevant to software engineering or the web. I check useful claims against primary documentation and publications, and set aside announcements without sufficient evidence or topics too far removed from development.',
+    ],
+  },
+  {
+    id: 'developpement-agentique',
+    title: 'Agentic development and its principles',
+    paragraphs: [
+      'A coding agent receives a goal and context, uses tools to read or change artifacts, then uses the results to decide what to do next. This loop needs a clear scope and permissions suited to each action.',
+      'Spec-driven development starts with a need and verifiable acceptance criteria, then turns them into a plan and tasks. Skills, specialized instructions, and agents with bounded responsibilities can guide separate stages. Tests, types and automated checks provide deterministic validation; human review checks expected behavior and code quality.',
+      'For a web feature, a team can write a specification, split the work into tasks, implement it, run tests and checks, then have a person review the result. This workflow does not depend on a particular vendor.',
+    ],
+  },
+  {
+    id: 'interet-et-enjeux',
+    title: 'Benefits and risks for software and the web',
+    paragraphs: [
+      'Agentic development can speed up prototyping, generate a feature\'s structural code, suggest tests and help explore an existing codebase. Spending less time on those initial steps can leave more room for design and technical decisions.',
+      'Generation speed becomes a trap without safeguards: poorly understood changes can create duplication, weaken maintainability or introduce subtle errors. Plausible output and a successful build do not prove that the behavior is correct.',
+      'The productivity gains depend on clear preparation - precise specifications, bounded tasks and suitable permissions - followed by systematic checks: deterministic tests, strict typing, linting and human review of code and behavior. Privacy and tool costs also matter.',
+    ],
+  },
+];
+
+const monitoringReferencesEn: readonly { name: string; url: (typeof monitoringReferences)[number]['url']; kind: 'Primary reference' | 'Additional resource' }[] = monitoringReferences.map((reference) => ({
+  name: reference.name === 'Catalogue Google Codelabs' ? 'Google Codelabs catalog' : reference.name === 'Archives Sloth Bytes' ? 'Sloth Bytes archive' : reference.name,
+  url: reference.url,
+  kind: reference.kind === 'Référence primaire' ? 'Primary reference' : 'Additional resource',
+}));
+
+export function getMonitoringContent(locale: MonitoringLocale) {
+  return {
+    lastReviewedAt,
+    sections: locale === 'en' ? monitoringSectionsEn : monitoringSections,
+    references: locale === 'en' ? monitoringReferencesEn : monitoringReferences,
+  };
+}
