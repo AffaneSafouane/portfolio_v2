@@ -1,4 +1,5 @@
 import type { ProjectId } from '../projects/types';
+import type { Locale } from '../i18n/types';
 
 export type ExperienceId =
   | 'le-28-production'
@@ -9,6 +10,7 @@ export type ExperienceId =
   | 'spie-ics-stage';
 
 export type CaseStudyProjectId = Extract<ProjectId, 'le-28' | 'dt-compagnie' | 'gestimmo'>;
+export type ExperienceLocale = Locale;
 
 export type ExperienceBase = {
   id: ExperienceId;
@@ -38,3 +40,5 @@ export type Internship = ExperienceBase & {
 
 export type Experience = ClientIntervention | Internship;
 export type HomeExperience = Experience & { homeSummary: string };
+export type ExperienceCopy = Pick<ExperienceBase,
+  'role' | 'periodLabel' | 'context' | 'responsibilityAndMethod' | 'outcome' | 'highlights' | 'homeSummary' | 'projectLinkLabel'>;

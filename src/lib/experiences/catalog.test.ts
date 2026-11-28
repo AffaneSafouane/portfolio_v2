@@ -62,4 +62,35 @@ describe('expériences professionnelles', () => {
     const spie = entries.find((entry) => entry.id === 'spie-ics-stage');
     expect(spie?.responsibilityAndMethod).toContain('élections européennes');
   });
+
+  it('localise les six récits sans modifier les faits et les quatre aperçus', () => {
+    const french = [...getClientInterventions(), ...getInternships()];
+    const english = [...getClientInterventions('en'), ...getInternships('en')];
+    expect(english.map(({ id, kind, organization, projectId }) => ({ id, kind, organization, projectId })))
+      .toEqual(french.map(({ id, kind, organization, projectId }) => ({ id, kind, organization, projectId })));
+    expect(getHomeExperiences('en').map((entry) => entry.id)).toEqual(getHomeExperiences().map((entry) => entry.id));
+    expect(english[0].context).toContain('Villejuif');
+    expect(english[0].role).toBe('Web developer - client delivery and maintenance');
+    expect(english.find((entry) => entry.id === 'spie-ics-stage')?.responsibilityAndMethod).toContain('150 workstations');
+
+    for (const entry of english) {
+      expect(entry.context.length).toBeGreaterThan(50);
+      expect(entry.responsibilityAndMethod.length).toBeGreaterThan(50);
+      expect(entry.outcome.length).toBeGreaterThan(25);
+      expect(entry.highlights.length).toBeGreaterThanOrEqual(4);
+      expect(entry.highlights.every((item) => item.trim().length > 20)).toBe(true);
+      expect([entry.role, entry.periodLabel, entry.context, entry.responsibilityAndMethod, entry.outcome, ...entry.highlights, entry.homeSummary ?? '', entry.projectLinkLabel ?? ''].join(' ')).not.toMatch(/[—–]/);
+    }
+    expect(getHomeExperiences('en').every((entry) => entry.homeSummary.trim().length > 40)).toBe(true);
+  });
+
+  it('localise les liens des trois études de cas et garde SARL JAMES autonome', () => {
+    expect(getCaseStudyPath('le-28', 'en')).toBe('/en/projects/le-28');
+    expect(getCaseStudyPath('dt-compagnie', 'en')).toBe('/en/projects/dt-compagnie');
+    expect(getCaseStudyPath('gestimmo', 'en')).toBe('/en/projects/gestimmo');
+    expect(getCaseStudyPath(undefined, 'en')).toBeNull();
+    const james = getInternships('en').find((item) => item.id === 'sarl-james-stage');
+    expect(james?.projectId).toBeUndefined();
+    expect(james?.context).not.toContain('GestImmo');
+  });
 });
