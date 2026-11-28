@@ -50,3 +50,12 @@ it('keeps a source-labelled image area when an article has no thumbnail', () => 
   expect(html).not.toContain('<img');
   expect(html).toContain('aria-hidden="true">Sloth Bytes</div>');
 });
+
+it('renders English editorial copy, date and RSS destination', () => {
+  const html = renderToStaticMarkup(<MonitoringPage locale="en" items={[]} />);
+  expect(html).toContain('Agentic development and tech monitoring');
+  expect(html).toContain('href="/en/feed.xml"');
+  expect(html).toContain('23 November 2026');
+  expect(html).toContain('No recent items are available');
+  expect(html).not.toContain('Aucune actualité');
+});

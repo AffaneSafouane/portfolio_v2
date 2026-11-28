@@ -1,8 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import Footer from '../components/Footer';
-import LegalNoticePage from './mentions-legales/page';
-import PrivacyPage from './confidentialite/page';
+import LegalNoticePage from './(fr)/mentions-legales/page';
+import PrivacyPage from './(fr)/confidentialite/page';
 
 describe('pages légales françaises', () => {
   it('ouvre les destinations des mentions dans un nouvel onglet, tout en gardant le sommaire local', () => {
@@ -67,5 +67,12 @@ describe('pages légales françaises', () => {
     expect(html).toContain('href="/mentions-legales"');
     expect(html).toContain('href="/confidentialite"');
     expect(html).toContain('Safouane Affane');
+  });
+
+  it('localizes the footer legal links', () => {
+    const html = renderToStaticMarkup(<Footer locale="en" />);
+    expect(html).toContain('href="/en/legal"');
+    expect(html).toContain('href="/en/privacy"');
+    expect(html).toContain('Legal notice');
   });
 });

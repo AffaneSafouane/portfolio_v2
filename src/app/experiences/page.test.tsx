@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import ExperiencesPage from './page';
+import ExperiencesPage from '../(fr)/experiences/page';
 
 describe('/experiences', () => {
   it('présente les interventions puis les stages dans l’ordre antéchronologique', () => {

@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import Home from './page';
+import Home from './(fr)/page';
 
 describe('aperçu des expériences sur /', () => {
   it('affiche les deux interventions puis les deux stages de Licence Pro', () => {

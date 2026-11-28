@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { generateMetadata, generateStaticParams } from './page';
+import { generateMetadata, generateStaticParams } from '../../(fr)/projects/[slug]/page';
 
 it('prérend les six slugs publics et donne des métadonnées propres à une fiche', async () => {
   expect(generateStaticParams()).toEqual([

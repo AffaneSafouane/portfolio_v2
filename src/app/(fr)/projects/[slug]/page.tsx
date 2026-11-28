@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ProjectCaseStudy } from '../../../components/projects/ProjectCaseStudy';
-import { getProjectBySlug, getPublicProjects } from '../../../lib/projects/catalog';
-import { getProjectContent } from '../../../lib/projects/content';
+import { ProjectCaseStudy } from '../../../../components/projects/ProjectCaseStudy';
+import { getProjectBySlug, getPublicProjects } from '../../../../lib/projects/catalog';
+import { getProjectContent } from '../../../../lib/projects/content';
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -15,12 +15,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const project = getProjectBySlug((await params).slug);
   if (!project) notFound();
-  const content = getProjectContent(project.id);
+  const content = getProjectContent(project.id, 'fr');
   return { title: `${content.title} | Safouane Affane`, description: content.summary };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = getProjectBySlug((await params).slug);
   if (!project) notFound();
-  return <ProjectCaseStudy project={project} content={getProjectContent(project.id)} />;
+  return <ProjectCaseStudy project={project} content={getProjectContent(project.id, 'fr')} locale="fr" />;
 }

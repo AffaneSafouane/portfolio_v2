@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
-import Home from '../page';
-import Projects from './page';
+import Home from '../(fr)/page';
+import Projects from '../(fr)/projects/page';
 
 it('affiche les six projets dans une grille unique et dans le bon ordre', () => {
   const html = renderToStaticMarkup(<Projects />);
