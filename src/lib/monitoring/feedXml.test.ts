@@ -34,3 +34,12 @@ it('escapes XML, attributes external items and never republishes article bodies'
   expect(items).toHaveLength(2);
   expect(new Set(items.map((item: { guid: unknown }) => JSON.stringify(item.guid))).size).toBe(2);
 });
+
+it('builds an English channel with an English editorial item and original external title', () => {
+  const xml = buildFeedXml([article], new URL('https://example.com'), 'en');
+  expect(XMLValidator.validate(xml)).toBe(true);
+  expect(xml).toContain('<language>en</language>');
+  expect(xml).toContain('https://example.com/en/tech-monitoring');
+  expect(xml).toContain('Agentic development and tech monitoring');
+  expect(xml).toContain('Tests &amp; &lt;qualité&gt; &quot;web&quot;');
+});
