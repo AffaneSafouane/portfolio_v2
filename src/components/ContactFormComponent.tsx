@@ -2,27 +2,20 @@
 
 import Link from 'next/link';
 import React, { useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { contactFormSchema, type ContactRequest } from '../lib/validation';
-
-type ErrorCode = 'invalid_request' | 'captcha_invalid' | 'captcha_unavailable' | 'delivery_failed' | 'server_unconfigured' | 'rate_limited' | 'duplicate_message';
-const errorMessages: Record<ErrorCode, string> = {
-  invalid_request: 'Vérifiez les champs du formulaire, puis réessayez.',
-  captcha_invalid: 'Le contrôle anti-spam a échoué. Réessayez.',
-  captcha_unavailable: 'Le contrôle anti-spam est indisponible. Réessayez plus tard.',
-  delivery_failed: 'Impossible d’envoyer le message pour le moment. Réessayez plus tard.',
-  server_unconfigured: 'Le formulaire est temporairement indisponible.',
-  rate_limited: 'Trop de messages ont été envoyés. Réessayez dans quelques minutes.',
-  duplicate_message: 'Ce message a déjà été envoyé. Patientez quelques minutes avant de réessayer.',
-};
+import { createContactFormSchema, type ContactRequest } from '../lib/validation';
+import { pathFor } from '../lib/i18n/routing';
+import type { ContactErrorCode, Dictionary, Locale } from '../lib/i18n/types';
 
 interface Props {
+  copy: Dictionary['contact'];
+  locale: Locale;
   captchaToken: string | null;
   onResetCaptcha: () => void;
   captchaError?: string | null;
   children?: ReactNode;
 }
 
-export default function ContactFormComponent({ captchaToken, onResetCaptcha, captchaError, children }: Props) {
+export default function ContactFormComponent({ copy, locale, captchaToken, onResetCaptcha, captchaError, children }: Props) {
   const [pending, setPending] = useState(false);
   const pendingRef = useRef(false);
   const [success, setSuccess] = useState('');
@@ -35,18 +28,18 @@ export default function ContactFormComponent({ captchaToken, onResetCaptcha, cap
     setSuccess('');
     const form = event.currentTarget;
     const fields = new FormData(form);
-    const parsed = contactFormSchema.safeParse({
+    const parsed = createContactFormSchema(copy.validation).safeParse({
       fullName: fields.get('fullName'),
       email: fields.get('email'),
       subject: fields.get('subject'),
       message: fields.get('message'),
     });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? errorMessages.invalid_request);
+      setError(parsed.error.issues[0]?.message ?? copy.errors.invalid_request);
       return;
     }
     if (!captchaToken || captchaError) {
-      setError(captchaError || 'Veuillez terminer le contrôle anti-spam avant l’envoi.');
+      setError(captchaError || copy.completeCaptcha);
       return;
     }
 
@@ -59,15 +52,17 @@ export default function ContactFormComponent({ captchaToken, onResetCaptcha, cap
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(request),
       });
-      const result: { ok?: boolean; code?: ErrorCode } = await response.json();
+      const result: { ok?: boolean; code?: unknown } = await response.json();
       if (!response.ok || result.ok !== true) {
-        setError(result.code && result.code in errorMessages ? errorMessages[result.code] : 'Une erreur est survenue. Réessayez plus tard.');
+        setError(typeof result.code === 'string' && Object.prototype.hasOwnProperty.call(copy.errors, result.code)
+          ? copy.errors[result.code as ContactErrorCode]
+          : copy.unknownError);
         return;
       }
       form.reset();
-      setSuccess('Votre message a bien été envoyé. Merci !');
+      setSuccess(copy.success);
     } catch {
-      setError('La connexion a échoué. Vérifiez votre réseau et réessayez.');
+      setError(copy.networkError);
     } finally {
       onResetCaptcha();
       pendingRef.current = false;
@@ -79,33 +74,33 @@ export default function ContactFormComponent({ captchaToken, onResetCaptcha, cap
   return (
     <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
       <div className="space-y-8">
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Contact</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">{copy.title}</h1>
         <p className="text-lg text-gray-600 dark:text-gray-400">
-          Je suis ouvert à la discussion de nouveaux projets, d&apos;idées créatives ou d&apos;opportunités de collaboration.
+          {copy.intro}
         </p>
-        <form aria-label="Formulaire de contact" onSubmit={handleSubmit} className="space-y-6 max-w-lg">
+        <form aria-label={copy.form} onSubmit={handleSubmit} className="space-y-6 max-w-lg">
           <div>
-            <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Nom complet *</label>
+            <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{copy.name} *</label>
             <input id="fullName" name="fullName" type="text" minLength={2} maxLength={70} required autoComplete="name" className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email *</label>
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{copy.email} *</label>
             <input id="email" name="email" type="email" minLength={5} maxLength={254} required autoComplete="email" className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Objet *</label>
+            <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{copy.subject} *</label>
             <input id="subject" name="subject" type="text" minLength={3} maxLength={150} required className={fieldClass} />
           </div>
           <div>
-            <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message *</label>
+            <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{copy.message} *</label>
             <textarea id="message" name="message" rows={4} minLength={10} maxLength={500} required className={fieldClass} />
           </div>
           {children}
           {error && <p role="alert" className="text-red-400">{error}</p>}
           {success && <p role="status" className="text-green-400">{success}</p>}
-          {pending && <p role="status">Envoi en cours…</p>}
-          <button type="submit" disabled={pending} className="w-full sm:w-auto px-6 py-3 bg-primary text-white rounded-lg text-base font-bold shadow-lg hover:bg-primary/90 transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-60 disabled:cursor-not-allowed">{pending ? 'Envoi…' : 'Envoyer le message'}</button>
-          <p className="text-sm text-gray-600 dark:text-gray-400">Les champs marqués * sont nécessaires pour envoyer votre demande à Safouane Affane et y répondre. Cloudflare Turnstile protège ce formulaire contre le spam. Consultez la <Link href="/confidentialite" className="text-primary hover:underline focus-visible:underline">politique de confidentialité</Link> pour connaître les prestataires, les durées de conservation et vos droits.</p>
+          {pending && <p role="status">{copy.pending}</p>}
+          <button type="submit" disabled={pending} className="w-full sm:w-auto px-6 py-3 bg-primary text-white rounded-lg text-base font-bold shadow-lg hover:bg-primary/90 transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-60 disabled:cursor-not-allowed">{pending ? copy.submitting : copy.submit}</button>
+          <p className="text-sm text-gray-600 dark:text-gray-400">{copy.noticeBefore} <Link href={pathFor(locale, 'privacy')} className="text-primary hover:underline focus-visible:underline">{copy.noticeLink}</Link> {copy.noticeAfter}</p>
         </form>
       </div>
     </section>

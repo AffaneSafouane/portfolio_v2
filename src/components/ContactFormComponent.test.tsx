@@ -3,6 +3,8 @@ import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import ContactFormComponent from './ContactFormComponent';
+import { en } from '../lib/i18n/en';
+import { fr } from '../lib/i18n/fr';
 
 const fill = () => {
   fireEvent.change(screen.getByLabelText('Nom complet *'), { target: { value: 'Alice Test' } });
@@ -15,8 +17,33 @@ const submit = () => fireEvent.submit(screen.getByRole('form', { name: 'Formulai
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('ContactFormComponent', () => {
+  it('shows English fields, validation, privacy link and response codes', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({ ok: false, code: 'rate_limited' }) }));
+    render(<ContactFormComponent copy={en.contact} locale="en" captchaToken="token" onResetCaptcha={vi.fn()} />);
+    expect(screen.getByRole('form', { name: 'Contact form' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'privacy policy' }).getAttribute('href')).toBe('/en/privacy');
+    fireEvent.change(screen.getByLabelText('Full name *'), { target: { value: 'Alice Test' } });
+    fireEvent.change(screen.getByLabelText('Email *'), { target: { value: 'alice@example.com' } });
+    fireEvent.change(screen.getByLabelText('Subject *'), { target: { value: 'Web project' } });
+    fireEvent.change(screen.getByLabelText('Message *'), { target: { value: 'short' } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Contact form' }));
+    expect(screen.getByRole('alert').textContent).toBe('Message must contain at least 10 characters');
+    fireEvent.change(screen.getByLabelText('Message *'), { target: { value: 'Please build a website.' } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Contact form' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Too many messages have been sent. Please try again in a few minutes.'));
+  });
+  it('falls back to the localized generic error for an unknown API code', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({ ok: false, code: 'toString' }) }));
+    render(<ContactFormComponent copy={en.contact} locale="en" captchaToken="token" onResetCaptcha={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText('Full name *'), { target: { value: 'Alice Test' } });
+    fireEvent.change(screen.getByLabelText('Email *'), { target: { value: 'alice@example.com' } });
+    fireEvent.change(screen.getByLabelText('Subject *'), { target: { value: 'Web project' } });
+    fireEvent.change(screen.getByLabelText('Message *'), { target: { value: 'Please build a website.' } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Contact form' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Something went wrong. Please try again later.'));
+  });
   it('informe les visiteurs avant l’envoi et lie la politique de confidentialité', () => {
-    render(<ContactFormComponent captchaToken={null} onResetCaptcha={vi.fn()} />);
+    render(<ContactFormComponent copy={fr.contact} locale="fr" captchaToken={null} onResetCaptcha={vi.fn()} />);
     expect(screen.getByRole('link', { name: /confidentialité/i }).getAttribute('href')).toBe('/confidentialite');
     expect(screen.getByText(/champs marqués \* sont nécessaires/i)).toBeTruthy();
   });
@@ -24,7 +51,7 @@ describe('ContactFormComponent', () => {
   it('does not post without a Turnstile token', () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
-    render(<ContactFormComponent captchaToken={null} onResetCaptcha={vi.fn()} />);
+    render(<ContactFormComponent copy={fr.contact} locale="fr" captchaToken={null} onResetCaptcha={vi.fn()} />);
     fill();
     submit();
     expect(fetch).not.toHaveBeenCalled();
@@ -33,7 +60,7 @@ describe('ContactFormComponent', () => {
   it('validates before posting', () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
-    render(<ContactFormComponent captchaToken="token" onResetCaptcha={vi.fn()} />);
+    render(<ContactFormComponent copy={fr.contact} locale="fr" captchaToken="token" onResetCaptcha={vi.fn()} />);
     fill();
     fireEvent.change(screen.getByLabelText('Message *'), { target: { value: 'court' } });
     submit();
@@ -44,7 +71,7 @@ describe('ContactFormComponent', () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
     const reset = vi.fn();
     vi.stubGlobal('fetch', fetch);
-    render(<ContactFormComponent captchaToken="token" onResetCaptcha={reset} />);
+    render(<ContactFormComponent copy={fr.contact} locale="fr" captchaToken="token" onResetCaptcha={reset} />);
     fill();
     submit();
     submit();
@@ -56,7 +83,7 @@ describe('ContactFormComponent', () => {
   });
   it('retains fields on a delivery error', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({ ok: false, code: 'delivery_failed' }) }));
-    render(<ContactFormComponent captchaToken="token" onResetCaptcha={vi.fn()} />);
+    render(<ContactFormComponent copy={fr.contact} locale="fr" captchaToken="token" onResetCaptcha={vi.fn()} />);
     fill();
     submit();
     await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/envoyer/i));
@@ -68,7 +95,7 @@ describe('ContactFormComponent', () => {
     ['duplicate_message', /déjà été envoyé/i],
   ])('shows a clear French message for %s', async (code, expectedMessage) => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, json: async () => ({ ok: false, code }) }));
-    render(<ContactFormComponent captchaToken="token" onResetCaptcha={vi.fn()} />);
+    render(<ContactFormComponent copy={fr.contact} locale="fr" captchaToken="token" onResetCaptcha={vi.fn()} />);
     fill();
     submit();
     await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(expectedMessage));

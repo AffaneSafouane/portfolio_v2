@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { contactFormSchema, contactRequestSchema } from './validation';
+import { contactFormSchema, contactRequestSchema, createContactFormSchema } from './validation';
+import { en } from './i18n/en';
 
 const valid = {
   fullName: 'Al',
@@ -48,4 +49,13 @@ describe('contactRequestSchema', () => {
     expect(contactRequestSchema.safeParse({ ...valid, captchaToken: 'token' }).success).toBe(true);
     expect(contactRequestSchema.safeParse({ ...valid, captchaToken: '   ' }).success).toBe(false);
   });
+});
+
+it('uses English messages without changing the contact validation bounds', () => {
+  const schema = createContactFormSchema(en.contact.validation);
+  const invalid = schema.safeParse({ ...valid, message: 'short' });
+  expect(invalid.success).toBe(false);
+  if (!invalid.success) expect(invalid.error.issues[0].message).toBe('Message must contain at least 10 characters');
+  expect(schema.safeParse({ ...valid, message: 'a'.repeat(500) }).success).toBe(true);
+  expect(schema.safeParse({ ...valid, message: 'a'.repeat(501) }).success).toBe(false);
 });
