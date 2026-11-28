@@ -1,7 +1,10 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { getDictionary } from '../../lib/i18n';
 import { ProjectImage } from './ProjectImage';
+
+const labels = getDictionary('fr').projectDetail;
 
 afterEach(() => {
   cleanup();
@@ -10,7 +13,7 @@ afterEach(() => {
 
 it('retire la figure entière si une image existante échoue au chargement', () => {
   vi.stubEnv('NODE_ENV', 'production');
-  const { container } = render(<ProjectImage media={{
+  const { container } = render(<ProjectImage labels={labels} media={{
     src: '/static/img/logo.png', alt: 'Capture du projet', placement: 'Accueil', shape: 'landscape', width: 1024, height: 1024,
   }} />);
   fireEvent.error(screen.getByAltText('Capture du projet'));
@@ -19,7 +22,7 @@ it('retire la figure entière si une image existante échoue au chargement', () 
 });
 
 it('sert une capture paysage à sa résolution intrinsèque et prévoit une source HiDPI pour la fiche', () => {
-  const { container } = render(<ProjectImage media={{
+  const { container } = render(<ProjectImage labels={labels} media={{
     src: '/static/img/projects/le28/homepage.webp', alt: 'Accueil Le 28', placement: 'Accueil', shape: 'landscape',
     width: 1869, height: 1042,
   }} />);
@@ -31,7 +34,7 @@ it('sert une capture paysage à sa résolution intrinsèque et prévoit une sour
 });
 
 it('annonce la largeur réelle des cartes sans dégrader les captures', () => {
-  const { container } = render(<ProjectImage compact media={{
+  const { container } = render(<ProjectImage labels={labels} compact media={{
     src: '/static/img/projects/le28/homepage.webp', alt: 'Accueil Le 28', placement: 'Accueil', shape: 'landscape',
     width: 1869, height: 1042,
   }} />);
@@ -42,7 +45,7 @@ it('annonce la largeur réelle des cartes sans dégrader les captures', () => {
 
 it('indique le fichier et la capture attendue si une image échoue en développement', () => {
   vi.stubEnv('NODE_ENV', 'development');
-  const { container } = render(<ProjectImage media={{
+  const { container } = render(<ProjectImage labels={labels} media={{
     src: '/static/img/projects/rave/audio-conversion.webp', alt: 'Écran RAVE', placement: 'Écran principal de transformation audio.', shape: 'portrait', width: 972, height: 2048,
   }} />);
   fireEvent.error(screen.getByAltText('Écran RAVE'));

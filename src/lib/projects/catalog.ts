@@ -1,4 +1,4 @@
-import type { Project } from './types';
+import type { Project, ProjectId, ProjectMedia } from './types';
 
 export const projects: readonly Project[] = [
   {
@@ -52,3 +52,35 @@ export const getFeaturedProjects = (): readonly Project[] => getPublicProjects()
 
 export const getProjectBySlug = (slug: string): Project | undefined =>
   getPublicProjects().find((project) => project.slug === slug);
+
+const englishCoverCopy: Record<ProjectId, Pick<ProjectMedia, 'placement' | 'alt'>> = {
+  'le-28': {
+    placement: 'Le 28 restaurant homepage, with links to online ordering and catering.',
+    alt: 'Le 28 restaurant homepage featuring its panda character',
+  },
+  gestimmo: {
+    placement: 'GestImmo dashboard showing rent, properties and alerts based on sample data.',
+    alt: 'GestImmo dashboard showing rent and tracking alerts',
+  },
+  'dt-compagnie': {
+    placement: 'DT Compagnie homepage presenting custom textile printing and product ranges.',
+    alt: 'DT Compagnie homepage and its textile catalog',
+  },
+  rave: {
+    placement: 'RAVE screen for choosing a model and audio source before transformation.',
+    alt: 'RAVE audio transformation screen with models and audio sources',
+  },
+  'galerie-photo': {
+    placement: 'Photo Gallery showing a folder and demonstration images.',
+    alt: 'Mobile gallery with a folder and two demonstration photos',
+  },
+  'itunes-explorer': {
+    placement: 'iTunes Explorer search by artist with a list of tracks and artwork.',
+    alt: 'Music search results by artist in iTunes Explorer',
+  },
+};
+
+export function getProjectCover(project: Project, locale: 'fr' | 'en' = 'fr'): ProjectMedia | undefined {
+  if (!project.cover || locale === 'fr') return project.cover;
+  return { ...project.cover, ...englishCoverCopy[project.id] };
+}

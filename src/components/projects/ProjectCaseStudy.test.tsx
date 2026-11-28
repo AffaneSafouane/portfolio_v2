@@ -43,3 +43,17 @@ it('garde les liens facultatifs absents du rendu', () => {
   expect(html).not.toContain('Voir le site');
   expect(html).not.toContain('Voir le code');
 });
+
+it('rend une étude de cas anglaise avec liens et ancres préservés', () => {
+  const project = getProjectBySlug('le-28')!;
+  const html = renderToStaticMarkup(<ProjectCaseStudy project={project} content={getProjectContent(project.id, 'en')} locale="en" />);
+  expect(html).toContain('href="/en/projects"');
+  expect(html).toContain('aria-label="Breadcrumb"');
+  expect(html).toContain('Scope and contribution');
+  expect(html).toContain('In this case study');
+  expect(html).toContain('Back to projects');
+  expect(html).toContain('alt="Le 28 restaurant homepage featuring its panda character"');
+  expect(html).toMatch(/href="https:\/\/www\.28saveurs\.com\/"[^>]*target="_blank"[^>]*rel="noopener noreferrer"/);
+  expect(html).not.toContain('Retour aux projets');
+  expect(html).not.toMatch(/[—–]/);
+});

@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
 import { getProjectBySlug } from '../../lib/projects/catalog';
 import { getProjectContent } from '../../lib/projects/content';
+import { getDictionary } from '../../lib/i18n';
 import { ProjectCard } from './ProjectCard';
 import { ProjectFigure } from './ProjectFigure';
 
@@ -71,4 +72,26 @@ it('limite la largeur d’un portrait dans une fiche sur grand écran', () => {
     placement: 'Vue mobile', shape: 'portrait', src: '/static/img/logo.png', alt: 'Vue de contrôle', width: 1024, height: 1024,
   }} />);
   expect(html).toContain('max-w-sm');
+});
+
+it('rend la carte anglaise avec URL, libellés et couverture localisés', () => {
+  const project = getProjectBySlug('le-28')!;
+  const html = renderToStaticMarkup(<ProjectCard project={project} content={getProjectContent(project.id, 'en')} locale="en" />);
+  expect(html).toContain('href="/en/projects/le-28"');
+  expect(html).toContain('aria-label="Explore project Le 28');
+  expect(html).toContain('Read case study');
+  expect(html).toContain('alt="Le 28 restaurant homepage featuring its panda character"');
+  expect(html).not.toContain('Découvrir le projet');
+  expect(html).not.toMatch(/[—–]/);
+});
+
+it('traduit le placeholder de développement sans charger le dictionnaire dans le client', () => {
+  vi.stubEnv('NODE_ENV', 'development');
+  const labels = getDictionary('en').projectDetail;
+  const html = renderToStaticMarkup(<ProjectFigure labels={labels} media={{
+    placement: 'An unavailable mobile screenshot.', shape: 'portrait', src: '/static/img/absent.png', alt: 'Unavailable image',
+  }} />);
+  expect(html).toContain('Screenshot to add - Portrait');
+  expect(html).toContain('An unavailable mobile screenshot.');
+  expect(html).not.toContain('Capture à ajouter');
 });

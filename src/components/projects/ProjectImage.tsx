@@ -5,6 +5,14 @@ import Image from 'next/image';
 import type { AvailableProjectMedia } from '../../lib/projects/media';
 import type { ProjectMedia } from '../../lib/projects/types';
 
+export type ProjectMediaLabels = {
+  placeholder: string;
+  portrait: string;
+  landscape: string;
+  square: string;
+  missingPath: string;
+};
+
 const frameClass = {
   landscape: 'aspect-video',
   portrait: 'aspect-[3/4]',
@@ -23,23 +31,23 @@ function frameSize(shape: ProjectMedia['shape'], compact: boolean) {
   return compact ? 'h-56' : frameClass[shape];
 }
 
-export function ProjectMediaPlaceholder({ media, compact = false }: { media: ProjectMedia; compact?: boolean }) {
+export function ProjectMediaPlaceholder({ media, compact = false, labels }: { media: ProjectMedia; compact?: boolean; labels: ProjectMediaLabels }) {
   if (process.env.NODE_ENV !== 'development') return null;
 
   return (
     <figure className={figureClass(media.shape, compact)}>
       <div className={`flex w-full flex-col justify-center gap-2 rounded-lg border border-dashed border-gray-600 bg-gray-800/50 p-5 text-sm text-gray-300 ${frameSize(media.shape, compact)}`}>
-        <strong className="text-gray-100">Capture à ajouter · {media.shape === 'portrait' ? 'Portrait' : media.shape === 'landscape' ? 'Paysage' : 'Carré'}</strong>
+        <strong className="text-gray-100">{labels.placeholder} - {media.shape === 'portrait' ? labels.portrait : media.shape === 'landscape' ? labels.landscape : labels.square}</strong>
         <span>{media.placement}</span>
-        <code className="break-all text-xs text-blue-300">{media.src ? `public${media.src}` : 'Chemin à renseigner dans les données du projet'}</code>
+        <code className="break-all text-xs text-blue-300">{media.src ? `public${media.src}` : labels.missingPath}</code>
       </div>
     </figure>
   );
 }
 
-export function ProjectImage({ media, compact = false }: { media: AvailableProjectMedia; compact?: boolean }) {
+export function ProjectImage({ media, compact = false, labels }: { media: AvailableProjectMedia; compact?: boolean; labels: ProjectMediaLabels }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return process.env.NODE_ENV === 'development' ? <ProjectMediaPlaceholder media={media} compact={compact} /> : null;
+  if (failed) return process.env.NODE_ENV === 'development' ? <ProjectMediaPlaceholder media={media} compact={compact} labels={labels} /> : null;
   const portraitDetail = !compact && media.shape === 'portrait';
 
   return (
