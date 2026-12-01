@@ -8,7 +8,7 @@ export const fr = {
     hero: 'Passionné par le développement web, je conçois et développe des applications robustes et performantes, avec une attention portée au design et aux besoins des clients.',
     seeProjects: 'Voir les projets', about: 'Qui suis-je ?',
     aboutParagraphs: [
-      "Je suis étudiant en Licence professionnelle Projets Web et Mobile à Sorbonne Université et je souhaite devenir développeur d'applications indépendant.",
+      "Diplômé d’une Licence Professionnelle Développement Web et Mobile à Sorbonne Université / CFA des Sciences, je souhaite devenir développeur d'applications indépendant.",
       "Après un baccalauréat général avec spécialités mathématiques et anglais, j'ai passé une année de césure au Canada pour perfectionner mon anglais. C'est là que mon intérêt pour l'informatique a commencé. J'ai appris HTML et CSS en autodidacte, puis suivi un BTS SIO option SLAM pour développer mes compétences.",
       "Ce métier m'intéresse pour la liberté géographique qu'il offre et pour la possibilité de créer des outils utiles à des équipes et à leurs clients.",
     ],

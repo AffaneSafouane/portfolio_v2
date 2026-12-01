@@ -6,7 +6,7 @@ export const en = {
   home: {
     job: 'Full-stack developer', hero: 'I build reliable, high-performing web applications, with careful attention to design and the needs of the people who use them.', seeProjects: 'View projects', about: 'About me',
     aboutParagraphs: [
-      'I study web and mobile projects in a French professional bachelor\'s program at Sorbonne Université. My goal is to work independently as an application developer.',
+      'Graduate of a Bachelor\'s degree (Licence Professionnelle) in Web and Mobile Development from Sorbonne Université / CFA des Sciences My goal is to work independently as an application developer.',
       'After completing secondary school with a focus on mathematics and English, I spent a gap year in Canada to improve my English. That was where my interest in computing began. I taught myself HTML and CSS, then entered the French BTS SIO program, specializing in software applications and business solutions.',
       'I value the geographic flexibility of development and the chance to build useful tools for teams and their customers.',
     ],

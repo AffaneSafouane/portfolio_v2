@@ -8,7 +8,24 @@ import { getDictionary } from '../../lib/i18n';
 import { pathFor } from '../../lib/i18n/routing';
 import type { Locale } from '../../lib/i18n/types';
 
-const skills = ['JavaScript', 'PHP', 'Node.js', 'Python', 'HTML', 'CSS', 'SQL', 'Git', 'REST API'];
+const skills = [
+  'TypeScript',
+  'JavaScript',
+  'PHP',
+  'Python',
+  'React',
+  'Next.js',
+  'Tailwind CSS',
+  'Node.js',
+  'Express',
+  'PostgreSQL',
+  'Prisma',
+  'WordPress',
+  'WooCommerce',
+  'Docker',
+  'Git',
+  'REST API',
+];
 
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = getDictionary(locale).home;
