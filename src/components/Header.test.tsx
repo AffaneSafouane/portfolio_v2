@@ -5,7 +5,6 @@ import Header from './Header';
 import { getDictionary } from '../lib/i18n';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/en/projects/gestimmo' }));
-vi.mock('next/image', () => ({ default: ({ alt }: { alt: string }) => <span role="img" aria-label={alt} /> }));
 afterEach(cleanup);
 
 it('uses English navigation and preserves the project slug in language links', () => {
@@ -29,9 +28,13 @@ it('keeps a compact language switcher in the mobile header before the menu opens
   expect(mobileSwitcher?.querySelector('a[aria-label="Français"]')?.getAttribute('href')).toBe('/projects/gestimmo');
 });
 
-it('uses a named monogram link without requesting the temporary logo', () => {
-  const { container } = render(<Header locale="en" labels={getDictionary('en').nav} />);
-  expect(screen.getByRole('link', { name: 'Back to homepage' })).toBeTruthy();
-  expect(container.innerHTML).not.toContain('logo.png');
-  expect(container.innerHTML).not.toContain('logo-pixel.png');
+it('renders the final pixel logo at its intrinsic size in the named home link', () => {
+  render(<Header locale="en" labels={getDictionary('en').nav} />);
+  const home = screen.getByRole('link', { name: 'Back to homepage' });
+  const logo = home.querySelector('img');
+  expect(logo?.getAttribute('src')).toContain('logo-pixel.png');
+  expect(logo?.getAttribute('width')).toBe('114');
+  expect(logo?.getAttribute('height')).toBe('114');
+  expect(logo?.getAttribute('alt')).toBe('');
+  expect(home.textContent).not.toContain('SA');
 });

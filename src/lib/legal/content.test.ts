@@ -23,11 +23,12 @@ describe('bilingual legal content', () => {
     expect(en.privacy.updatedAt).toBe('2026-11-27');
   });
 
-  it('describes current visuals without naming the removed temporary artwork', () => {
+  it('describes the published logo and avatar without naming removed placeholders', () => {
     for (const locale of ['fr', 'en'] as const) {
       const notice = words(getLegalContent(locale).notice);
-      expect(notice).not.toMatch(/illustration d’accueil|homepage illustration|logo actuel|current logo/);
-      expect(notice).toContain(locale === 'fr' ? 'monogramme' : 'monogram');
+      expect(notice).not.toMatch(/illustration d’accueil|homepage illustration|logo actuel|current logo|monogramme|monogram|cadre graphique|graphic frame/);
+      expect(notice).toContain(locale === 'fr' ? 'logo pixel art' : 'pixel art logo');
+      expect(notice).toContain(locale === 'fr' ? 'avatar pixel art' : 'pixel art avatar');
       expect(notice).toContain(locale === 'fr' ? 'tiers' : 'third-party');
     }
   });

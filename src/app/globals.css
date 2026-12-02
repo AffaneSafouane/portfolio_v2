@@ -73,6 +73,13 @@ body {
   background: var(--bg-surface);
 }
 
+.surface-card.interactive-surface:hover,
+.surface-card.interactive-surface:focus-within,
+.group:hover > .surface-card.interactive-surface,
+.group:focus-visible > .surface-card.interactive-surface {
+  border-color: var(--accent-gold);
+}
+
 .action-link, .action-button {
   display: inline-flex;
   min-height: 44px;

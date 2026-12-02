@@ -25,7 +25,9 @@ it.each([
   expect(about).not.toContain(otherPdf);
   expect(about.match(/<a\b/g)).toHaveLength(1);
   expect(html).not.toContain('homepage.jpg');
-  expect(html).not.toContain('avatar-pixel.png');
+  expect(html).toContain('avatar-pixel.png');
+  expect(html).toMatch(/width="256"[^>]*height="256"/);
+  expect(html).not.toContain('border-dashed');
 });
 
 it('renders English projects and case-study links', () => {

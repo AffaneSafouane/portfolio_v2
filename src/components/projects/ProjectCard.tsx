@@ -12,7 +12,7 @@ export function ProjectCard({ project, content, headingLevel = 3, locale = 'fr' 
   const { projects: labels, projectDetail: mediaLabels } = getDictionary(locale);
   const cover = getProjectCover(project, locale);
   return (
-    <SurfaceCard as="article" className="min-w-0 overflow-hidden hover:border-accent-red focus-within:border-accent-gold">
+    <SurfaceCard as="article" className="interactive-surface min-w-0 overflow-hidden hover:shadow-[4px_4px_0_0_#F6C94C] focus-within:shadow-[4px_4px_0_0_#F6C94C] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:focus-within:-translate-y-0.5">
       <Link href={projectPath(locale, project.slug)} className="group block h-full" aria-label={`${labels.discover} ${content.title}`}>
         {cover ? <ProjectFigure media={cover} compact labels={mediaLabels} /> : null}
         <div className="flex h-full flex-col gap-3 p-6">
@@ -22,9 +22,9 @@ export function ProjectCard({ project, content, headingLevel = 3, locale = 'fr' 
               <span key={technology} className="rounded border border-[#6A6A83] px-3 py-1 text-[#D7D7E3]">{technology}</span>
             ))}
           </div>
-          <Heading className="text-xl font-bold text-foreground group-hover:text-accent-cyan [overflow-wrap:anywhere]">{content.title}</Heading>
+          <Heading className="text-xl font-bold text-foreground group-hover:text-accent-gold group-focus-visible:text-accent-gold [overflow-wrap:anywhere]">{content.title}</Heading>
           <p className="body-copy text-sm">{content.summary}</p>
-          <span className="ui-text mt-auto pt-2 text-xs font-semibold text-accent-cyan group-hover:underline">{labels.readCase} <span aria-hidden="true">→</span></span>
+          <span className="ui-text mt-auto pt-2 text-xs font-semibold text-accent-cyan group-hover:text-accent-gold group-hover:underline group-focus-visible:text-accent-gold">{labels.readCase} <span aria-hidden="true">→</span></span>
         </div>
       </Link>
     </SurfaceCard>

@@ -7,7 +7,7 @@ Checklist : [Web Interface Guidelines](https://raw.githubusercontent.com/vercel-
 ## Constats corrigés
 
 - `src/components/SiteShell.tsx:10` - lien d'évitement et cible `<main>` ajoutés.
-- `src/components/Header.tsx:46` - ancien logo temporaire remplacé par le monogramme CSS, sans requête vers un PNG absent.
+- `src/components/Header.tsx:46` - ancien logo temporaire remplacé initialement par un monogramme CSS, puis par le sprite définitif de 114 x 114 px.
 - `src/components/LanguageSwitcher.tsx:19` - cibles FR et EN portées à 44 x 44 px.
 - `src/components/monitoring/MonitoringPage.tsx:55` - dimensions 640 x 360 déclarées pour les images RSS.
 - `src/components/monitoring/MonitoringPage.tsx:61` - liens de titres RSS portés à 44 px de haut, y compris les titres courts sur desktop.
@@ -28,6 +28,7 @@ Après correction, aucun défaut restant dans les gabarits contrôlés selon la 
 | Console sur rouge | 5,05:1 | Action principale |
 | Console sur rouge au survol `#FF6673` | 6,70:1 | Action au survol |
 | Or `#F6C94C` sur console | 12,11:1 | Focus, repère |
+| Or `#F6C94C` sur surface | 11,11:1 | Texte et bordure de carte au survol |
 | Console sur or | 12,11:1 | Badge |
 | Cyan `#3EC8F5` sur surface | 8,95:1 | Lien secondaire |
 | Vert `#3B9F5B` sur surface | 5,23:1 | Confirmation |
@@ -53,4 +54,11 @@ Inter, Press Start 2P, Silkscreen et VT323 sont chargées avec `font-display: sw
 
 ## Vérifications de code
 
-La suite Vitest couvre aussi le rendu bilingue du CV, les placeholders sans PNG manquant, les mentions actualisées et les états du formulaire. Les quatre commandes finales sont `npm run lint`, `npm run build`, `npx tsc --noEmit --incremental false` et `npm run test`.
+La suite Vitest couvre aussi le rendu bilingue du CV, les sprites définitifs, le favicon, les mentions actualisées et les états du formulaire. Les quatre commandes finales sont `npm run lint`, `npm run build`, `npx tsc --noEmit --incremental false` et `npm run test`.
+
+## Passe finale avec les sprites définitifs
+
+- Les PNG fournis par l'éditeur ont leurs dimensions intrinsèques attendues : logo 114 x 114 px et avatar 256 x 256 px. Le Header et le Hero déclarent ces dimensions, appliquent `image-rendering: pixelated` et chargent les images sans erreur. Les deux layouts FR/EN déclarent `/static/img/logo-pixel.png` comme favicon. L'ancien fichier `brand-monogram.svg` inutilisé a été retiré.
+- Sur les 6 routes concernées (`/`, `/projects`, `/experiences` et leurs équivalents `/en`) à 375 et 1440 px, Chromium retourne 200, conserve la bonne langue HTML et ne présente aucun débordement horizontal. Les survols des cartes projet, des aperçus d'expérience sur l'accueil et des liens d'études de cas sur `/experiences` montrent bordure et ombre or. Les liens d'études de cas gardent un contour de focus visible.
+- L'élévation mesurée au survol est de 2 px avec mouvement autorisé. Elle est absente sous `prefers-reduced-motion: reduce` et la durée de transition calculée est de 0,00001 s. Le contraste de l'or `#F6C94C` avec la surface sombre dépasse WCAG AA.
+- Aucun badge ni icône SVG pixel art n'a été ajouté aux projets, conformément à la décision finale.

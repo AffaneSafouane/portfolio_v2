@@ -43,7 +43,7 @@ export const legalContentEn: LegalContent = {
         id: 'propriete-intellectuelle', title: '5. Intellectual property', blocks: [
           paragraph(`The architecture, source code, text and screenshots of the work shown belong to ${editor.name}, subject to applicable contracts, licenses and third-party rights. Reproducing or reusing them requires prior permission unless a license or legal exception applies.`),
           paragraph('The names, trademarks, logos and content relating to the companies and clients mentioned, including Le 28, DT Compagnie, SCI DINE, SARL JAMES and SPIE ICS, remain the property of their respective owners.'),
-          paragraph('The monogram and graphic frame currently displayed on this site were prepared by the publisher. Future sprites may be created or retouched with digital assistance. Third-party contributions remain subject to their own contracts, licenses and rights; the publisher does not claim exclusive copyright over those contributions.'),
+          paragraph('The pixel art logo and pixel art avatar displayed on this site are visual elements of the portfolio. Their creation or retouching may involve digital assistance. Third-party contributions remain subject to their own contracts, licenses and rights; the publisher does not claim exclusive copyright over those contributions.'),
         ],
       },
       { id: 'donnees-personnelles', title: '6. Personal data and trackers', blocks: [paragraph('The contact form uses Cloudflare Turnstile to limit spam. Data processing, providers, retention periods, rights and information on trackers are detailed in the ', pageLink('privacy', 'privacy policy'), '.')] },

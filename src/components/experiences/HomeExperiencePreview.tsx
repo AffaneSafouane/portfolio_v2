@@ -14,9 +14,9 @@ export function HomeExperiencePreview({ entry, locale = 'fr' }: { entry: HomeExp
     <Link
       href={pathFor(locale, 'experiences') + '#' + entry.id}
       aria-label={labels.view + ' ' + entry.organization + ' - ' + category.toLowerCase()}
-      className="group block rounded-xl"
+      className="group block rounded-xl motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5"
     >
-      <article className="surface-card h-full p-6 group-hover:border-accent-red group-focus-visible:border-accent-gold">
+      <article className="surface-card interactive-surface h-full p-6 group-hover:shadow-[4px_4px_0_0_#F6C94C] group-focus-visible:shadow-[4px_4px_0_0_#F6C94C]">
         <p className="meta-text text-accent-gold">{category}</p>
         <h3 className="mt-3 text-xl font-bold text-foreground">{entry.organization}</h3>
         <p className="mt-2 font-medium text-foreground">{entry.role}</p>
