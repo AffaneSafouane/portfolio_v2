@@ -36,10 +36,10 @@ export function ProjectMediaPlaceholder({ media, compact = false, labels }: { me
 
   return (
     <figure className={figureClass(media.shape, compact)}>
-      <div className={`flex w-full flex-col justify-center gap-2 rounded-lg border border-dashed border-gray-600 bg-gray-800/50 p-5 text-sm text-gray-300 ${frameSize(media.shape, compact)}`}>
-        <strong className="text-gray-100">{labels.placeholder} - {media.shape === 'portrait' ? labels.portrait : media.shape === 'landscape' ? labels.landscape : labels.square}</strong>
+      <div className={`flex w-full flex-col justify-center gap-2 rounded-lg border border-dashed border-[#6A6A83] bg-surface p-5 text-sm text-[#D7D7E3] ${frameSize(media.shape, compact)}`}>
+        <strong className="text-foreground">{labels.placeholder} - {media.shape === 'portrait' ? labels.portrait : media.shape === 'landscape' ? labels.landscape : labels.square}</strong>
         <span>{media.placement}</span>
-        <code className="break-all text-xs text-blue-300">{media.src ? `public${media.src}` : labels.missingPath}</code>
+        <code className="break-all text-xs text-accent-cyan">{media.src ? `public${media.src}` : labels.missingPath}</code>
       </div>
     </figure>
   );
@@ -52,7 +52,7 @@ export function ProjectImage({ media, compact = false, labels }: { media: Availa
 
   return (
     <figure className={figureClass(media.shape, compact)}>
-      <div className={`w-full overflow-hidden rounded-lg bg-gray-900 ${compact ? 'h-56' : ''}`}>
+      <div className={`w-full overflow-hidden rounded-lg bg-console ${compact ? 'h-56' : ''}`}>
         <Image
           src={media.src}
           alt={media.alt}
@@ -64,7 +64,7 @@ export function ProjectImage({ media, compact = false, labels }: { media: Availa
           onError={() => setFailed(true)}
         />
       </div>
-      {media.caption ? <figcaption className="mt-2 text-sm text-gray-400">{media.caption}</figcaption> : null}
+      {media.caption ? <figcaption className="mt-2 text-sm text-[#B9B9CB]">{media.caption}</figcaption> : null}
     </figure>
   );
 }

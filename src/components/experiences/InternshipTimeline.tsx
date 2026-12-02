@@ -35,7 +35,7 @@ function InternshipPeriod({ entry, locale }: { entry: Internship; locale: Locale
       : labels.licence;
 
   return (
-    <p className="mt-2 text-sm text-gray-400">
+    <p className="meta-text mt-2 text-[#B9B9CB]">
       {stageLabel} -{' '}
       <time dateTime={entry.startDate} aria-label={fullDate.format(start)}>
         {sameMonth && locale === 'fr' ? day.format(start) : dayMonth.format(start)}
@@ -49,15 +49,15 @@ function InternshipPeriod({ entry, locale }: { entry: Internship; locale: Locale
 
 export function InternshipTimeline({ entries, locale = 'fr' }: { entries: readonly Internship[]; locale?: Locale }) {
   return (
-    <ol className="relative ml-2 space-y-8 border-l border-gray-700 pl-7 sm:pl-10">
+    <ol className="relative ml-2 space-y-8 border-l border-[#6A6A83] pl-7 sm:pl-10">
       {entries.map((entry) => {
         const caseStudyPath = getCaseStudyPath(entry.projectId, locale);
         return (
           <li key={entry.id} id={entry.id} className="relative scroll-mt-24">
-            <span aria-hidden="true" className="absolute -left-[2.25rem] top-2 size-4 rounded-full border-4 border-background-dark bg-primary sm:-left-[3rem]" />
-            <article className="rounded-xl border border-gray-700 bg-gray-800/30 p-6 sm:p-8">
-              <h3 className="text-2xl font-bold text-white">{entry.organization}</h3>
-              <p className="mt-2 font-medium text-primary">{entry.role}</p>
+            <span aria-hidden="true" className="absolute -left-[2.25rem] top-2 size-4 rounded-full border-4 border-console bg-accent-gold sm:-left-[3rem]" />
+            <article className="rounded-xl border border-[#6A6A83] bg-surface p-6 sm:p-8">
+              <h3 className="text-2xl font-bold text-foreground">{entry.organization}</h3>
+              <p className="mt-2 font-medium text-accent-red">{entry.role}</p>
               <InternshipPeriod entry={entry} locale={locale} />
               <ExperienceDetails entry={entry} locale={locale} />
               {caseStudyPath && entry.projectLinkLabel ? (
@@ -65,7 +65,7 @@ export function InternshipTimeline({ entries, locale = 'fr' }: { entries: readon
                   href={caseStudyPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-block text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="inline-link mt-6 inline-flex min-h-11 items-center"
                 >
                   {entry.projectLinkLabel}
                 </Link>

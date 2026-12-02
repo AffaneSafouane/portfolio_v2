@@ -18,8 +18,18 @@ describe('bilingual legal content', () => {
     expect(fr.privacy.sections.map((section) => section.id)).toEqual([
       'responsable', 'donnees', 'finalites', 'prestataires', 'transferts', 'durees', 'traceurs', 'droits',
     ]);
-    expect(fr.notice.updatedAt).toBe('2026-11-27');
+    expect(fr.notice.updatedAt).toBe('2026-12-02');
+    expect(en.notice.updatedAt).toBe('2026-12-02');
     expect(en.privacy.updatedAt).toBe('2026-11-27');
+  });
+
+  it('describes current visuals without naming the removed temporary artwork', () => {
+    for (const locale of ['fr', 'en'] as const) {
+      const notice = words(getLegalContent(locale).notice);
+      expect(notice).not.toMatch(/illustration d’accueil|homepage illustration|logo actuel|current logo/);
+      expect(notice).toContain(locale === 'fr' ? 'monogramme' : 'monogram');
+      expect(notice).toContain(locale === 'fr' ? 'tiers' : 'third-party');
+    }
   });
 
   it('preserves French legal concepts and existing provider facts in English', () => {

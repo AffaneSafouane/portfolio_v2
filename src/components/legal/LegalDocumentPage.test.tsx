@@ -16,9 +16,9 @@ describe('shared legal document page', () => {
   it('renders the French legal notice with a navigable table of contents and safe links', () => {
     const html = renderToStaticMarkup(<LegalDocumentPage locale="fr" document="notice" />);
     expect(html).toContain('href="#editeur"');
-    expect(html).toContain('dateTime="2026-11-27"');
+    expect(html).toContain('dateTime="2026-12-02"');
     expect(html).toContain('id="editeur"');
-    expect(html).toContain('27 novembre 2026');
+    expect(html).toContain('2 décembre 2026');
     expect(html).toContain('13113083300018');
     expectSafeNewTab(html, '/confidentialite');
     expectSafeNewTab(html, 'https://vercel.com/contact');

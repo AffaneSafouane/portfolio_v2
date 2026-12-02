@@ -6,7 +6,7 @@ export type ContactErrorCode = 'invalid_request' | 'captcha_invalid' | 'captcha_
 export type Dictionary = {
   nav: { home: string; projects: string; experiences: string; monitoring: string; contact: string; homeAria: string; openMenu: string; closeMenu: string; mobileMenu: string; language: string; french: string; english: string };
   footer: { description: string; social: string; legalNav: string; legal: string; privacy: string; revealEmail: string };
-  home: { job: string; hero: string; seeProjects: string; about: string; aboutParagraphs: readonly string[]; skills: string; projects: string; allProjects: string; experiences: string; experiencesIntro: string; allExperiences: string };
+  home: { job: string; hero: string; seeProjects: string; about: string; aboutParagraphs: readonly string[]; viewCv: string; skills: string; projects: string; allProjects: string; experiences: string; experiencesIntro: string; allExperiences: string };
   projects: { title: string; intro: string; discover: string; readCase: string; web: string; mobile: string };
   projectDetail: { breadcrumb: string; caseStudy: string; frame: string; site: string; source: string; document: string; contents: string; back: string; placeholder: string; portrait: string; landscape: string; square: string; missingPath: string };
   experiences: { title: string; intro: string; interventions: string; interventionsIntro: string; internships: string; context: string; method: string; outcome: string; highlights: string; production: string; internship: string; view: string; bts: string; licence: string; finalLicence: string; remote: string };

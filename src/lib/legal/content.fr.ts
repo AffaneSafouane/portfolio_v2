@@ -13,7 +13,7 @@ export const legalContentFr: LegalContent = {
   notice: {
     title: 'Mentions légales',
     description: 'Informations légales sur l’éditeur, l’hébergement et les contenus du portfolio de Safouane Affane.',
-    updatedAt: '2026-11-27',
+    updatedAt: '2026-12-02',
     updatedLabel: 'Dernière mise à jour',
     tocLabel: 'Sommaire',
     tocAriaLabel: 'Sommaire des mentions légales',
@@ -41,7 +41,7 @@ export const legalContentFr: LegalContent = {
         id: 'propriete-intellectuelle', title: '5. Propriété intellectuelle', blocks: [
           paragraph(`L’architecture, le code source, les textes et les captures d’écran des réalisations présentées appartiennent à ${editor.name}, sous réserve des contrats, licences et droits de tiers applicables. Leur reproduction ou réutilisation nécessite une autorisation préalable, sauf licence accordée ou exception prévue par la loi.`),
           paragraph('Les noms, marques, logos et contenus liés aux entreprises et clients cités, notamment Le 28, DT Compagnie, SCI DINE, SARL JAMES et SPIE ICS, demeurent la propriété de leurs titulaires respectifs.'),
-          paragraph('Les illustrations et éléments graphiques provenant de ressources tierces ou créés avec une assistance numérique, notamment l’illustration d’accueil et le logo actuel, sont utilisés selon leurs conditions propres. L’éditeur ne revendique pas de droit d’auteur exclusif sur ces éléments.'),
+          paragraph('Le monogramme et le cadre graphique actuellement affichés sur ce site ont été préparés par l’éditeur. De futurs sprites pourront être créés ou retouchés avec une assistance numérique. Les apports de tiers restent soumis à leurs contrats, licences et droits propres ; l’éditeur ne revendique pas de droit d’auteur exclusif sur ces apports.'),
         ],
       },
       { id: 'donnees-personnelles', title: '6. Données personnelles et traceurs', blocks: [paragraph('Le formulaire de contact utilise Cloudflare Turnstile pour limiter le spam. Les traitements des données, les prestataires, les durées de conservation, les droits et les informations relatives aux traceurs sont détaillés dans la ', pageLink('privacy', 'politique de confidentialité'), '.')] },

@@ -1,12 +1,16 @@
-import Link from 'next/link';
+import Image from 'next/image';
 import { ProjectCard } from '../projects/ProjectCard';
 import { HomeExperiencePreview } from '../experiences/HomeExperiencePreview';
+import { ActionLink } from '../ui/ActionLink';
+import { PixelHeading } from '../ui/PixelHeading';
+import { SurfaceCard } from '../ui/SurfaceCard';
 import { getFeaturedProjects } from '../../lib/projects/catalog';
 import { getProjectContent } from '../../lib/projects/content';
 import { getHomeExperiences } from '../../lib/experiences/catalog';
 import { getDictionary } from '../../lib/i18n';
 import { pathFor } from '../../lib/i18n/routing';
 import type { Locale } from '../../lib/i18n/types';
+import { brandAssets } from '../../lib/visual-assets';
 
 const skills = [
   'TypeScript',
@@ -30,21 +34,24 @@ const skills = [
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = getDictionary(locale).home;
   return <>
-    <section id="hero" className="relative bg-[url('/static/img/homepage.jpg')] bg-cover bg-center bg-no-repeat py-20 sm:py-24 lg:py-32">
-      <div className="absolute inset-0 bg-black/60" />
-      <div className="container relative z-10 mx-auto flex items-center px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-4xl flex-col gap-6 text-center">
-          <h1 className="text-4xl font-black tracking-tighter text-white sm:text-5xl lg:text-6xl">Safouane AFFANE <br />{copy.job}</h1>
-          <p className="mx-auto max-w-3xl text-lg text-gray-200">{copy.hero}</p>
-          <Link href={pathFor(locale, 'projects')} className="mx-auto mt-6 inline-block w-fit rounded-lg bg-primary px-6 py-3 font-bold text-white transition-colors hover:bg-primary/90">{copy.seeProjects}</Link>
+    <section id="hero" className="border-b border-accent-red/50 py-14 sm:py-20 lg:py-24">
+      <div className="container mx-auto grid items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:gap-16 lg:px-8">
+        <div className="min-w-0 space-y-6">
+          <p className="meta-text text-accent-gold">SA / PORTFOLIO</p>
+          <PixelHeading as="h1" className="pixel-heading-lg text-foreground">Safouane AFFANE <span className="mt-3 block text-accent-red">{copy.job}</span></PixelHeading>
+          <p className="body-copy max-w-2xl text-lg">{copy.hero}</p>
+          <ActionLink href={pathFor(locale, 'projects')}>{copy.seeProjects}</ActionLink>
         </div>
+        <SurfaceCard className="relative mx-auto flex aspect-square w-full max-w-[380px] items-center justify-center overflow-hidden border-accent-gold/70 p-6" aria-hidden={brandAssets.avatar ? undefined : true}>
+          {brandAssets.avatar ? <Image src={brandAssets.avatar.src} alt="" width={brandAssets.avatar.width} height={brandAssets.avatar.height} priority className="h-full w-full object-contain [image-rendering:pixelated]" /> : <div className="flex aspect-square w-full max-w-[280px] items-center justify-center border-2 border-dashed border-accent-gold/70 bg-console/60"><span className="pixel-heading text-center text-accent-gold">SA<span className="mt-4 block text-sm text-accent-cyan">&lt;/&gt;</span></span></div>}
+        </SurfaceCard>
       </div>
     </section>
-    <div className="container mx-auto space-y-24 px-4 py-16 sm:px-6 lg:px-8">
-      <section id="about"><h2 className="mb-6 text-3xl font-bold tracking-tight text-white">{copy.about}</h2><div className="max-w-3xl space-y-4 text-gray-300">{copy.aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section>
-      <section id="skills"><h2 className="mb-6 text-3xl font-bold tracking-tight text-white">{copy.skills}</h2><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="rounded-lg bg-primary/20 px-4 py-2 text-sm font-medium text-primary">{skill}</span>)}</div></section>
-      <section id="projects"><h2 className="mb-6 text-3xl font-bold tracking-tight text-white">{copy.projects}</h2><div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">{getFeaturedProjects().map((project) => <ProjectCard key={project.id} project={project} content={getProjectContent(project.id, locale)} locale={locale} />)}</div><Link href={pathFor(locale, 'projects')} className="mt-6 inline-block rounded-lg bg-primary px-6 py-3 font-bold text-white transition-colors hover:bg-primary/90">{copy.allProjects}</Link></section>
-      <section id="experiences"><h2 className="mb-6 text-3xl font-bold tracking-tight text-white">{copy.experiences}</h2><p className="mb-8 max-w-3xl text-gray-300">{copy.experiencesIntro}</p><div className="grid gap-6 sm:grid-cols-2">{getHomeExperiences(locale).map((entry) => <HomeExperiencePreview key={entry.id} entry={entry} locale={locale} />)}</div><Link href={pathFor(locale, 'experiences')} className="mt-8 inline-block rounded-lg bg-primary px-6 py-3 font-bold text-white transition-colors hover:bg-primary/90">{copy.allExperiences}</Link></section>
+    <div className="container mx-auto space-y-20 px-4 py-16 sm:px-6 lg:px-8">
+      <section id="about"><PixelHeading as="h2" className="mb-6">{copy.about}</PixelHeading><div className="body-copy max-w-3xl space-y-4">{copy.aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><ActionLink href={locale === 'fr' ? '/static/ressources/CV_AFFANE_Safouane.pdf' : '/static/ressources/Resume_AFFANE_Safouane.pdf'} target="_blank" rel="noopener noreferrer" variant="secondary" className="mt-7">{copy.viewCv}</ActionLink></section>
+      <section id="skills"><PixelHeading as="h2" className="mb-6">{copy.skills}</PixelHeading><div className="flex flex-wrap gap-3">{skills.map((skill) => <span key={skill} className="pixel-badge">{skill}</span>)}</div></section>
+      <section id="projects"><PixelHeading as="h2" className="mb-6">{copy.projects}</PixelHeading><div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">{getFeaturedProjects().map((project) => <ProjectCard key={project.id} project={project} content={getProjectContent(project.id, locale)} locale={locale} />)}</div><ActionLink href={pathFor(locale, 'projects')} className="mt-6">{copy.allProjects}</ActionLink></section>
+      <section id="experiences"><PixelHeading as="h2" className="mb-6">{copy.experiences}</PixelHeading><p className="body-copy mb-8 max-w-3xl">{copy.experiencesIntro}</p><div className="grid gap-6 sm:grid-cols-2">{getHomeExperiences(locale).map((entry) => <HomeExperiencePreview key={entry.id} entry={entry} locale={locale} />)}</div><ActionLink href={pathFor(locale, 'experiences')} className="mt-8">{copy.allExperiences}</ActionLink></section>
     </div>
   </>;
 }

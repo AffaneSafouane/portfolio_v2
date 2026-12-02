@@ -65,7 +65,7 @@ export default function TurnstileContact({ siteKey, copy, locale }: { siteKey: s
       {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setScriptReady(true)} onError={() => setChallengeError(copy.captchaUnavailable)} />}
       <ContactFormComponent copy={copy} locale={locale} captchaToken={token} captchaError={unavailable} onResetCaptcha={resetChallenge}>
         <div ref={containerRef} aria-label={copy.antiSpam} />
-        {unavailable && <p role="alert" className="text-red-400">{unavailable}</p>}
+        {unavailable && <p role="alert" className="text-accent-red">{unavailable}</p>}
       </ContactFormComponent>
     </>
   );

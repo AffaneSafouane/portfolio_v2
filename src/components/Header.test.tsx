@@ -24,7 +24,14 @@ it('exposes localized navigation in the mobile menu', () => {
 
 it('keeps a compact language switcher in the mobile header before the menu opens', () => {
   render(<Header locale="en" labels={getDictionary('en').nav} />);
-  const mobileSwitcher = screen.getAllByRole('navigation', { name: 'Site language' }).find((nav) => nav.className.includes('md:hidden'));
+  const mobileSwitcher = screen.getAllByRole('navigation', { name: 'Site language' }).find((nav) => nav.className.includes('lg:hidden'));
   expect(mobileSwitcher).toBeTruthy();
   expect(mobileSwitcher?.querySelector('a[aria-label="Français"]')?.getAttribute('href')).toBe('/projects/gestimmo');
+});
+
+it('uses a named monogram link without requesting the temporary logo', () => {
+  const { container } = render(<Header locale="en" labels={getDictionary('en').nav} />);
+  expect(screen.getByRole('link', { name: 'Back to homepage' })).toBeTruthy();
+  expect(container.innerHTML).not.toContain('logo.png');
+  expect(container.innerHTML).not.toContain('logo-pixel.png');
 });

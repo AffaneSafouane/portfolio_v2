@@ -21,7 +21,7 @@ export type LegalSection = {
 export type LegalDocument = {
   title: string;
   description: string;
-  updatedAt: '2026-11-27';
+  updatedAt: string;
   updatedLabel: string;
   tocLabel: string;
   tocAriaLabel: string;

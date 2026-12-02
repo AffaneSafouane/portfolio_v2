@@ -67,6 +67,30 @@ describe('ContactFormComponent', () => {
     expect(fetch).not.toHaveBeenCalled();
     expect(screen.getByRole('alert').textContent).toMatch(/message/i);
   });
+  it('places a validation message next to the first invalid field and focuses it', () => {
+    render(<ContactFormComponent copy={en.contact} locale="en" captchaToken="token" onResetCaptcha={vi.fn()} />);
+    fireEvent.change(screen.getByLabelText('Full name *'), { target: { value: 'Alice Test' } });
+    fireEvent.change(screen.getByLabelText('Email *'), { target: { value: 'alice@example.com' } });
+    fireEvent.change(screen.getByLabelText('Subject *'), { target: { value: 'Web project' } });
+    fireEvent.change(screen.getByLabelText('Message *'), { target: { value: 'short' } });
+    fireEvent.submit(screen.getByRole('form', { name: 'Contact form' }));
+    const message = screen.getByLabelText('Message *');
+    expect(message).toBe(document.activeElement);
+    expect(message.getAttribute('aria-invalid')).toBe('true');
+    expect(message.getAttribute('aria-describedby')).toBe('message-error');
+    expect(document.getElementById('message-error')?.textContent).toBe('Message must contain at least 10 characters');
+  });
+  it('warns before leaving when a message has unsaved changes', () => {
+    render(<ContactFormComponent copy={en.contact} locale="en" captchaToken="token" onResetCaptcha={vi.fn()} />);
+    fireEvent.input(screen.getByLabelText('Message *'), { target: { value: 'Draft message' } });
+    const navigation = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(navigation);
+    expect(navigation.defaultPrevented).toBe(true);
+    fireEvent.input(screen.getByLabelText('Message *'), { target: { value: '' } });
+    const emptyFormNavigation = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(emptyFormNavigation);
+    expect(emptyFormNavigation.defaultPrevented).toBe(false);
+  });
   it('posts once, reports success and resets the challenge', async () => {
     const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
     const reset = vi.fn();

@@ -8,7 +8,7 @@ export function LanguageSwitcher({ locale, label, french, english, compact = fal
   const pathname = usePathname();
   const languages: { locale: Locale; name: string }[] = [{ locale: 'fr', name: french }, { locale: 'en', name: english }];
   return (
-    <nav aria-label={label} className={compact ? 'flex items-center gap-0 text-sm md:hidden' : 'flex items-center gap-2 text-sm'}>
+    <nav aria-label={label} className={compact ? 'flex items-center gap-0 text-sm lg:hidden' : 'flex items-center gap-1 text-sm'}>
       {languages.map((language) => (
         <a
           key={language.locale}
@@ -16,7 +16,7 @@ export function LanguageSwitcher({ locale, label, french, english, compact = fal
           aria-label={compact ? language.name : undefined}
           aria-current={locale === language.locale ? 'page' : undefined}
           onClick={(event) => { event.currentTarget.href = getLocalizedPath(pathname, language.locale, window.location.hash); }}
-          className="rounded px-2 py-1 text-gray-300 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary aria-[current=page]:font-bold aria-[current=page]:text-white"
+          className="ui-text flex min-h-11 min-w-11 items-center justify-center rounded px-2 text-xs text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-b-2 aria-[current=page]:border-accent-red aria-[current=page]:font-bold aria-[current=page]:text-accent-red"
         >{compact ? language.locale.toUpperCase() : language.name}</a>
       ))}
     </nav>
