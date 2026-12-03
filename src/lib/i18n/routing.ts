@@ -1,6 +1,8 @@
 import { getPublicProjects } from '../projects/catalog';
 import type { Locale, PageId } from './types';
 
+export const pageIds: readonly PageId[] = ['home', 'projects', 'experiences', 'tech-monitoring', 'contact', 'legal', 'privacy'];
+
 const routes: Record<PageId, Record<Locale, string>> = {
   home: { fr: '/', en: '/en' },
   projects: { fr: '/projects', en: '/en/projects' },

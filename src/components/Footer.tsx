@@ -5,6 +5,7 @@ import { getDictionary } from '../lib/i18n';
 import { pathFor } from '../lib/i18n/routing';
 import type { Locale } from '../lib/i18n/types';
 import ContactEmailReveal from './ContactEmailReveal';
+import { socialProfiles } from '../lib/profile';
 
 export default function Footer({ locale = 'fr' }: { locale?: Locale }) {
     const currentYear = new Date().getFullYear();
@@ -31,7 +32,7 @@ export default function Footer({ locale = 'fr' }: { locale?: Locale }) {
                                 <a
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    href="https://github.com/AffaneSafouane"
+                                    href={socialProfiles.github}
                                     className="flex min-h-11 items-center gap-2 text-accent-cyan hover:text-accent-gold hover:underline"
                                 >
                                     <FaGithub className="text-[#B9B9CB]" aria-hidden="true" />
@@ -42,7 +43,7 @@ export default function Footer({ locale = 'fr' }: { locale?: Locale }) {
                                 <a
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    href="https://www.linkedin.com/in/safouane-affane-9ab182330/"
+                                    href={socialProfiles.linkedin}
                                     className="flex min-h-11 items-center gap-2 text-accent-cyan hover:text-accent-gold hover:underline"
                                 >
                                     <FaLinkedin className="text-[#B9B9CB]" aria-hidden="true" />

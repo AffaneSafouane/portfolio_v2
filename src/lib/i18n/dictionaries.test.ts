@@ -13,6 +13,8 @@ describe('dictionaries', () => {
     }
     expect(Object.keys(fr.contact.errors).sort()).toEqual(codes.sort());
     expect(Object.keys(en.contact.errors).sort()).toEqual(codes.sort());
-    expect(en.home.job).toBe('Full-stack developer');
+    expect(en.home.job).toBe('Full-stack web and mobile developer');
+    expect(fr.footer.description).toMatch(/indépendant.*Île-de-France/);
+    expect(en.footer.description).toMatch(/independent.*Paris region/i);
   });
 });

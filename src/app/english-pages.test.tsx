@@ -43,7 +43,7 @@ describe('English routes', () => {
   it('pre-renders the same public slugs with English project metadata', async () => {
     expect(generateStaticParams()).toHaveLength(6);
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: 'gestimmo' }) });
-    expect(metadata.title).toContain('GestImmo');
+    expect(metadata.title).toMatchObject({ absolute: expect.stringContaining('GestImmo') });
     expect(metadata.description).toMatch(/rental|property/i);
   });
 });

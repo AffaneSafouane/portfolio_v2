@@ -11,6 +11,6 @@ it('prérend les six slugs publics et donne des métadonnées propres à une fic
     { slug: 'itunes-explorer' },
   ]);
   const metadata = await generateMetadata({ params: Promise.resolve({ slug: 'rave' }) });
-  expect(metadata.title).toContain('RAVE');
+  expect(metadata.title).toMatchObject({ absolute: expect.stringContaining('RAVE') });
   expect(metadata.description).toContain('React Native');
 });

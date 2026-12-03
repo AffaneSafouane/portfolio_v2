@@ -24,6 +24,7 @@ it('renders an external title as escaped text with source, language and date', (
   expect(html).toContain('Sloth Bytes');
   expect(html).toContain('EN');
   expect(html).toContain('23 novembre 2026');
+  expect(html).toContain('lang="en"');
 });
 
 it('shows a lazy secure image above an article when available', () => {

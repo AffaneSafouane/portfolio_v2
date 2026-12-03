@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import Header from './Header';
 import { getDictionary } from '../lib/i18n';
 
@@ -19,6 +19,15 @@ it('exposes localized navigation in the mobile menu', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
   expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeTruthy();
   expect(screen.getAllByRole('link', { name: 'Experience' }).length).toBeGreaterThan(0);
+});
+
+it('returns focus to the menu button when Escape closes the mobile menu', () => {
+  render(<Header locale="en" labels={getDictionary('en').nav} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+  within(screen.getByRole('navigation', { name: 'Mobile navigation' })).getByRole('link', { name: 'Experience' }).focus();
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).toBeNull();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open menu' }));
 });
 
 it('keeps a compact language switcher in the mobile header before the menu opens', () => {

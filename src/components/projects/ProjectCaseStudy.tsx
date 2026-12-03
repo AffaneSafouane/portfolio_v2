@@ -6,6 +6,7 @@ import { getProjectCover } from '../../lib/projects/catalog';
 import type { Project, ProjectBlock, ProjectContent } from '../../lib/projects/types';
 import { ProjectFigure } from './ProjectFigure';
 import { PixelHeading } from '../ui/PixelHeading';
+import { CreativeWorkJsonLd } from '../seo/CreativeWorkJsonLd';
 
 function ContentBlock({ block, labels }: { block: ProjectBlock; labels: Dictionary['projectDetail'] }) {
   switch (block.kind) {
@@ -36,6 +37,7 @@ export function ProjectCaseStudy({ project, content, locale = 'fr' }: { project:
   return (
     <div className="container mx-auto px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-18">
       <article className="mx-auto max-w-4xl">
+        <CreativeWorkJsonLd locale={locale} project={project} content={content} />
         <nav aria-label={labels.breadcrumb} className="mb-8 text-sm text-[#D7D7E3]">
           <Link href={projectsPath} className="inline-link inline-flex min-h-11 items-center">{projects.title}</Link>
           <span aria-hidden="true" className="mx-2">/</span>

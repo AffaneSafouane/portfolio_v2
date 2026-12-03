@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { LegalDocumentPage } from '../../../components/legal/LegalDocumentPage';
-import { getDictionary } from '../../../lib/i18n';
+import { buildPageMetadata } from '../../../lib/seo/metadata';
 
-export const metadata: Metadata = getDictionary('fr').metadata.pages.legal;
+export const metadata: Metadata = buildPageMetadata('fr', 'legal');
 
 export default function LegalNoticePage() {
   return <LegalDocumentPage locale="fr" document="notice" />;

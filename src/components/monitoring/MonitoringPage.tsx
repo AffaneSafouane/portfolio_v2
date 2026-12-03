@@ -58,7 +58,7 @@ export function MonitoringPage({ items, locale = 'fr' }: { items: readonly Monit
                     )}
                   </div>
                   <div className="mb-3 flex flex-wrap items-center gap-2 text-sm text-[#D7D7E3]"><span>{source?.name ?? item.sourceId}</span><LanguageBadge language={item.language} label={copy.language} /></div>
-                  <h3 className="text-lg font-semibold leading-snug"><a className={`${linkClass} inline-flex min-h-11 items-center`} href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
+                  <h3 className="text-lg font-semibold leading-snug"><a lang={item.language.toLowerCase()} className={`${linkClass} inline-flex min-h-11 items-center`} href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a></h3>
                   <p className="meta-text mt-3 text-[#B9B9CB]"><time dateTime={item.publishedAt}>{dateFormatter.format(new Date(item.publishedAt))}</time></p>
                 </li>;
               })}

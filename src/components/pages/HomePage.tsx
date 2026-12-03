@@ -11,6 +11,7 @@ import { getDictionary } from '../../lib/i18n';
 import { pathFor } from '../../lib/i18n/routing';
 import type { Locale } from '../../lib/i18n/types';
 import { brandAssets } from '../../lib/visual-assets';
+import { PersonJsonLd } from '../seo/PersonJsonLd';
 
 const skills = [
   'TypeScript',
@@ -34,6 +35,7 @@ const skills = [
 export function HomePage({ locale }: { locale: Locale }) {
   const copy = getDictionary(locale).home;
   return <>
+    <PersonJsonLd locale={locale} />
     <section id="hero" className="border-b border-accent-red/50 py-14 sm:py-20 lg:py-24">
       <div className="container mx-auto grid items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:gap-16 lg:px-8">
         <div className="min-w-0 space-y-6">

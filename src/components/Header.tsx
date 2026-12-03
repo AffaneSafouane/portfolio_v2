@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HiMenu, HiX } from 'react-icons/hi';
 import { pathFor } from '../lib/i18n/routing';
 import { brandAssets } from '../lib/visual-assets';
@@ -15,6 +15,7 @@ type Props = { locale: Locale; labels: Dictionary['nav'] };
 export default function Header({ locale, labels }: Props) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const navLinks: { id: PageId; label: string }[] = [
     { id: 'home', label: labels.home },
     { id: 'projects', label: labels.projects },
@@ -28,7 +29,12 @@ export default function Header({ locale, labels }: Props) {
     if (!mobileMenuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const onEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileMenuOpen(false); };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        mobileMenuButton.current?.focus();
+      }
+    };
     document.addEventListener('keydown', onEscape);
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onEscape); };
   }, [mobileMenuOpen]);
@@ -51,7 +57,7 @@ export default function Header({ locale, labels }: Props) {
           </nav>
           <div className="hidden lg:block"><LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} /></div>
           <LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} compact />
-          <button type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="flex size-11 items-center justify-center rounded text-foreground hover:bg-surface hover:text-accent-gold lg:hidden" aria-label={mobileMenuOpen ? labels.closeMenu : labels.openMenu} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu">
+          <button ref={mobileMenuButton} type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="flex size-11 items-center justify-center rounded text-foreground hover:bg-surface hover:text-accent-gold lg:hidden" aria-label={mobileMenuOpen ? labels.closeMenu : labels.openMenu} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu">
             {mobileMenuOpen ? <HiX className="h-6 w-6" aria-hidden="true" /> : <HiMenu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>

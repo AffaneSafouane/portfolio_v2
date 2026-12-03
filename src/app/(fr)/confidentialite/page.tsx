@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { LegalDocumentPage } from '../../../components/legal/LegalDocumentPage';
-import { getDictionary } from '../../../lib/i18n';
+import { buildPageMetadata } from '../../../lib/seo/metadata';
 
-export const metadata: Metadata = getDictionary('fr').metadata.pages.privacy;
+export const metadata: Metadata = buildPageMetadata('fr', 'privacy');
 
 export default function PrivacyPage() {
   return <LegalDocumentPage locale="fr" document="privacy" />;
