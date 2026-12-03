@@ -8,7 +8,7 @@ export function LanguageSwitcher({ locale, label, french, english, compact = fal
   const pathname = usePathname();
   const languages: { locale: Locale; name: string }[] = [{ locale: 'fr', name: french }, { locale: 'en', name: english }];
   return (
-    <nav aria-label={label} className={compact ? 'flex items-center gap-0 text-sm lg:hidden' : 'flex items-center gap-1 text-sm'}>
+    <nav aria-label={label} className={compact ? 'ml-auto flex items-center gap-0 text-sm lg:hidden' : 'flex items-center gap-1 text-sm'}>
       {languages.map((language) => (
         <a
           key={language.locale}
