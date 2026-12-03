@@ -46,7 +46,7 @@ export default function Header({ locale, labels }: Props) {
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-accent-red bg-console/95 backdrop-blur-sm">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 pr-2 sm:px-6 lg:px-8">
         <div className="flex min-h-18 items-center justify-between gap-2">
           <Link href={pathFor(locale, 'home')} aria-label={labels.homeAria} className="ui-text flex min-h-11 shrink-0 items-center gap-2 rounded text-foreground hover:text-accent-gold">
             {brandAssets.logo ? <Image src={brandAssets.logo.src} alt="" width={brandAssets.logo.width} height={brandAssets.logo.height} className="h-10 w-10 object-contain [image-rendering:pixelated]" priority /> : <span aria-hidden="true" className="flex size-11 items-center justify-center rounded border-2 border-accent-red bg-surface text-lg text-accent-gold">SA</span>}

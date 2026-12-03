@@ -48,8 +48,8 @@ body {
 }
 
 a[href="#main-content"]:focus-visible {
-  outline-color: var(--bg-console);
-  outline-offset: -3px;
+  outline-color: var(--text-primary);
+  outline-offset: 1px;
 }
 
 :where(button, a) { touch-action: manipulation; }
