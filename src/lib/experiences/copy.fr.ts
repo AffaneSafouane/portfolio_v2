@@ -86,7 +86,7 @@ export const experienceCopyFr = {
   },
   'spie-ics-stage': {
     role: 'Technicien support et déploiement',
-    periodLabel: 'Stage BTS SIO - 3 - 28 juin 2024',
+    periodLabel: 'Stage BTS SIO - 03 - 28 juin 2024',
     context: "Au sein d'une ESN intervenant pour le ministère sur plusieurs sites, dont le Quai d'Orsay, La Courneuve et les Invalides, le support de proximité devait répondre aux incidents des agents et préparer les postes pour les opérations du service.",
     responsibilityAndMethod: "Au sein de l'équipe de support, j'ai traité des tickets utilisateurs depuis leur attribution jusqu'au compte rendu d'intervention, préparé et configuré des postes et leurs périphériques, puis aidé les agents sur site. J'ai participé au déploiement puis au retrait de 150 postes pour les élections européennes, lors du scrutin des Français de l'étranger. Le travail avec les techniciens et les utilisateurs demandait précision, ponctualité et explications claires.",
     outcome: "Cette première expérience m'a apporté la rigueur, la traçabilité et le sens du service nécessaires au support informatique en environnement institutionnel.",

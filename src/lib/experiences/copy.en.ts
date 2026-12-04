@@ -86,7 +86,7 @@ export const experienceCopyEn = {
   },
   'spie-ics-stage': {
     role: 'IT support and deployment technician',
-    periodLabel: 'BTS SIO internship - June 3 to 28, 2024',
+    periodLabel: 'BTS SIO internship - June 03 to 28, 2024',
     context: "At an IT services company working for the Ministère des Affaires étrangères across several sites, including Quai d'Orsay, La Courneuve, and Les Invalides, on-site support had to resolve staff incidents and prepare workstations for the department's operations.",
     responsibilityAndMethod: 'As part of the support team, I handled user tickets from assignment through the intervention report, prepared and configured workstations and peripherals, and helped staff on site. I helped deploy and then remove 150 workstations for the European elections, during voting by French citizens abroad. Working with technicians and users required accuracy, punctuality, and clear explanations.',
     outcome: 'This first experience taught me the care, traceability, and service mindset needed for IT support in an institutional environment.',
