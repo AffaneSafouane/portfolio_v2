@@ -1,138 +1,74 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { HiMenu, HiX } from 'react-icons/hi';
-import Image from 'next/image';
+import { pathFor } from '../lib/i18n/routing';
+import { brandAssets } from '../lib/visual-assets';
+import type { Dictionary, Locale, PageId } from '../lib/i18n/types';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
-const navLinks = [
-  { href: '/', label: 'Accueil' },
-  { href: '/projects', label: 'Projets' },
-  { href: '/experiences', label: 'Expériences' },
-  { href: '/tech-monitoring', label: 'Veille Technologique' },
-  { href: '/contact', label: 'Contact' },
-];
+type Props = { locale: Locale; labels: Dictionary['nav'] };
 
-export default function Header() {
+export default function Header({ locale, labels }: Props) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButton = useRef<HTMLButtonElement>(null);
+  const navLinks: { id: PageId; label: string }[] = [
+    { id: 'home', label: labels.home },
+    { id: 'projects', label: labels.projects },
+    { id: 'experiences', label: labels.experiences },
+    { id: 'tech-monitoring', label: labels.monitoring },
+    { id: 'contact', label: labels.contact },
+  ];
 
+  useEffect(() => { setMobileMenuOpen(false); }, [pathname]);
   useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
+    if (!mobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
         setMobileMenuOpen(false);
+        mobileMenuButton.current?.focus();
       }
     };
-
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    document.addEventListener('keydown', onEscape);
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onEscape); };
   }, [mobileMenuOpen]);
 
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [mobileMenuOpen]);
-
-  const isActive = (path: string) => pathname === path;
+  const active = (id: PageId) => {
+    const href = pathFor(locale, id);
+    return pathname === href || (id === 'projects' && pathname.startsWith(`${href}/`));
+  };
 
   return (
-    <header
-      className="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex items-center gap-4">
-            <Link href="/" aria-label="Back to homepage" className="flex items-center gap-2">
-              <div className="relative w-10 h-10">
-                <Image
-                  src="/static/img/logo.png"
-                  alt="Logo"
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 48px, 48px"
-                  priority
-                />
-              </div>
-              <span className="text-xl font-bold text-gray-900 dark:text-white">Portfolio</span>
-            </Link>
-          </div>
-          <nav className="hidden md:flex items-center gap-8">
-            <ul className="flex items-center list-none m-0 p-0 gap-8">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className={`text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors ${isActive(link.href)
-                      ? 'bg-gray-700 text-white'
-                      : 'text-gray-300 hover:bg-gray-700 hover:text-white'
-                      }`}
-                    aria-current={isActive(link.href) ? 'page' : undefined}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+    <header className="sticky top-0 z-50 border-b-2 border-accent-red bg-console/95 backdrop-blur-sm">
+      <div className="container mx-auto px-4 pr-2 sm:px-6 lg:px-8">
+        <div className="flex min-h-18 items-center justify-between gap-2">
+          <Link href={pathFor(locale, 'home')} aria-label={labels.homeAria} className="ui-text flex min-h-11 shrink-0 items-center gap-2 rounded text-foreground hover:text-accent-gold">
+            {brandAssets.logo ? <Image src={brandAssets.logo.src} alt="" width={brandAssets.logo.width} height={brandAssets.logo.height} className="h-10 w-10 object-contain [image-rendering:pixelated]" priority /> : <span aria-hidden="true" className="flex size-11 items-center justify-center rounded border-2 border-accent-red bg-surface text-lg text-accent-gold">SA</span>}
+            <span className="hidden text-base font-bold sm:inline">Portfolio</span>
+          </Link>
+          <nav className="hidden items-center gap-1 lg:flex" aria-label={locale === 'fr' ? 'Navigation principale' : 'Primary navigation'}>
+            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-2 text-base text-foreground hover:bg-surface hover:text-accent-gold focus-visible:outline-accent-gold aria-[current=page]:border-b-2 aria-[current=page]:border-accent-red aria-[current=page]:font-bold aria-[current=page]:text-accent-red lg:px-3">{label}</Link>)}
           </nav>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-md text-gray-300 hover:bg-gray-700 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
-            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            {mobileMenuOpen ? (
-              <HiX className="w-6 h-6" aria-hidden="true" />
-            ) : (
-              <HiMenu className="w-6 h-6" aria-hidden="true" />
-            )}
+          <div className="hidden lg:block"><LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} /></div>
+          <LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} compact />
+          <button ref={mobileMenuButton} type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="flex size-11 items-center justify-center rounded text-foreground hover:bg-surface hover:text-accent-gold lg:hidden" aria-label={mobileMenuOpen ? labels.closeMenu : labels.openMenu} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu">
+            {mobileMenuOpen ? <HiX className="h-6 w-6" aria-hidden="true" /> : <HiMenu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
-
-        {mobileMenuOpen && (
-          <>
-            <div
-              className="fixed inset-0 bg-black bg-opacity-50 md:hidden"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-hidden="true"
-            />
-
-            <div
-              id="mobile-menu"
-              className="fixed top-16 left-0 right-0 bg-gray-800 border-t border-gray-700 md:hidden animate-slide-down shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu de navigation mobile"
-            >
-              <ul className="py-4 space-y-2 list-none m-0 px-4">
-                {navLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`block px-4 py-3 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500${isActive(link.href)
-                        ? 'bg-gray-700 text-white'
-                        : 'text-gray-300 hover:bg-gray-700 hover:text-white'
-                        }`}
-                      aria-current={isActive(link.href) ? 'page' : undefined}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </>
-        )}
       </div>
+      {mobileMenuOpen && (
+        <div id="mobile-menu" className="max-h-[calc(100vh-4.5rem)] overscroll-contain overflow-y-auto border-t border-surface bg-console px-4 py-4 shadow-lg lg:hidden">
+          <nav aria-label={labels.mobileMenu} className="container mx-auto flex flex-col gap-2">
+            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} onClick={() => setMobileMenuOpen(false)} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-4 py-3 text-base text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-l-4 aria-[current=page]:border-accent-red aria-[current=page]:bg-surface aria-[current=page]:text-accent-red">{label}</Link>)}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

@@ -1,0 +1,24 @@
+import type { Metadata, Viewport } from 'next';
+import { SiteShell } from '../../components/SiteShell';
+import { getDictionary } from '../../lib/i18n';
+import { inter, pressStart, silkscreen, vt323 } from '../../lib/fonts';
+import { brandAssets } from '../../lib/visual-assets';
+import { siteOrigin } from '../../lib/seo/siteUrl';
+import '../globals.css';
+
+const copy = getDictionary('en').metadata;
+export const viewport: Viewport = { themeColor: '#0F0F1B' };
+
+export const metadata: Metadata = {
+  metadataBase: siteOrigin(),
+  title: { default: copy.defaultTitle, template: copy.template },
+  description: copy.description,
+  keywords: [...copy.keywords],
+  authors: [{ name: 'Affane Safouane' }],
+  robots: { index: true, follow: true },
+  icons: { icon: brandAssets.favicon },
+};
+
+export default function EnLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en" className={`${inter.variable} ${pressStart.variable} ${silkscreen.variable} ${vt323.variable}`}><body><SiteShell locale="en">{children}</SiteShell></body></html>;
+}
