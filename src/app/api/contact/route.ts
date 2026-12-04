@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
-import { contactRequestSchema } from '../../../lib/validation';
+import { contactRequestSchema, isSpamSubmission } from '../../../lib/validation';
 import { sendContactEmail } from '../../../lib/contact/sendEmail';
 
 export const runtime = 'nodejs';
@@ -94,15 +94,16 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   let dedupClaim: { redis: Redis; key: string } | null = null;
+  let redis: Redis | null = null;
   const redisUrl = process.env.UPSTASH_REDIS_REST_URL;
   const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!redisUrl || !redisToken) {
     console.warn('Contact form: Upstash Redis is not configured; continuing without rate limiting.');
   } else {
     try {
-      const redis = new Redis({ url: redisUrl, token: redisToken });
+      const client = new Redis({ url: redisUrl, token: redisToken });
       const ratelimit = new Ratelimit({
-        redis,
+        redis: client,
         limiter: Ratelimit.slidingWindow(3, '10 m'),
         prefix: 'portfolio:contact:ratelimit',
       });
@@ -113,7 +114,16 @@ export async function POST(request: Request): Promise<Response> {
       if (!success) {
         return error('rate_limited', 429, 'Trop de messages ont été envoyés. Réessayez dans quelques minutes.');
       }
+      redis = client;
+    } catch {
+      console.warn('Contact form: Upstash Redis is unavailable; continuing without rate limiting.');
+    }
+  }
 
+  if (isSpamSubmission(parsed.data)) return Response.json({ ok: true });
+
+  if (redis) {
+    try {
       const dedupHash = createHash('sha256')
         .update(`${parsed.data.email.trim().toLowerCase()}:${parsed.data.message.trim()}`)
         .digest('hex');
@@ -124,7 +134,7 @@ export async function POST(request: Request): Promise<Response> {
       }
       dedupClaim = { redis, key: dedupKey };
     } catch {
-      console.warn('Contact form: Upstash Redis is unavailable; continuing without rate limiting.');
+      console.warn('Contact form: Upstash Redis is unavailable; continuing without deduplication.');
     }
   }
 

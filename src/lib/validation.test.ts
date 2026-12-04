@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contactFormSchema, contactRequestSchema, createContactFormSchema } from './validation';
+import { contactFormSchema, contactRequestSchema, createContactFormSchema, isSpamSubmission } from './validation';
 import { en } from './i18n/en';
 
 const valid = {
@@ -58,4 +58,29 @@ it('uses English messages without changing the contact validation bounds', () =>
   if (!invalid.success) expect(invalid.error.issues[0].message).toBe('Message must contain at least 10 characters');
   expect(schema.safeParse({ ...valid, message: 'a'.repeat(500) }).success).toBe(true);
   expect(schema.safeParse({ ...valid, message: 'a'.repeat(501) }).success).toBe(false);
+});
+
+describe('isSpamSubmission', () => {
+  it.each([
+    { email: 'jeffer.ogera3180@probox.my.id', message: 'Bonjour, consultez https://je-partage.online/mon-fichier pour le projet.' },
+    { email: 'alice@PROBOX.MY.ID', message: 'Bonjour, voici une demande de devis pour mon site.' },
+    { email: 'alice@sub.probox.my.id', message: 'Bonjour, voici une demande de devis pour mon site.' },
+    { email: 'alice@example.com', message: 'Bonjour, regardez gopartage.online pour le devis.' },
+    { email: 'alice@example.com', message: 'Bonjour, regardez UNPARTAGE.ONLINE pour le devis.' },
+    { email: 'alice@example.com', message: 'Bonjour, regardez jepartage.online pour le devis.' },
+    { email: 'alice@example.com', message: 'Robust, high-performance web applications with careful attention to design' },
+    { email: 'alice@example.com', message: 'Bonjour, voici https://example.com/safouane-affane pour votre projet.' },
+    { email: 'alice@example.com', message: 'Bonjour, voici https://safouane-affane.fr.evil.example/devis pour votre projet.' },
+  ])('detects spam from $email and $message', submission => {
+    expect(isSpamSubmission(submission)).toBe(true);
+  });
+
+  it.each([
+    { email: 'alice@example.com', message: 'Bonjour, pourriez-vous établir un devis pour une application web ?' },
+    { email: 'alice@notprobox.my.id', message: 'Bonjour, pourriez-vous établir un devis pour une application web ?' },
+    { email: 'alice@example.com', message: 'Bonjour, mon devis concerne https://safouane-affane.fr/contact.' },
+    { email: 'alice@example.com', message: 'Bonjour, mon devis concerne https://www.safouane-affane.fr/contact.' },
+  ])('allows legitimate submissions from $email', submission => {
+    expect(isSpamSubmission(submission)).toBe(false);
+  });
 });

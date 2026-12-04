@@ -34,3 +34,24 @@ export const contactRequestSchema = contactFormSchema.extend({
 
 export type ContactFormData = z.infer<typeof contactFormSchema>;
 export type ContactRequest = z.infer<typeof contactRequestSchema>;
+
+const phishingDomain = /\b(?:je-?|go|un)partage\.online\b/i;
+const portfolioIntro = 'robust, high-performance web applications with careful attention to design';
+const httpUrl = /https?:\/\/[^\s<>"']+/gi;
+
+export function isSpamSubmission({ email, message }: Pick<ContactFormData, 'email' | 'message'>): boolean {
+  const emailDomain = email.split('@').at(-1)?.toLowerCase();
+  if (emailDomain === 'probox.my.id' || emailDomain?.endsWith('.probox.my.id')) return true;
+  if (phishingDomain.test(message) || message.toLowerCase().includes(portfolioIntro)) return true;
+
+  for (const [link] of message.matchAll(httpUrl)) {
+    if (!link.toLowerCase().includes('safouane-affane')) continue;
+    try {
+      const hostname = new URL(link).hostname.toLowerCase();
+      if (hostname !== 'safouane-affane.fr' && !hostname.endsWith('.safouane-affane.fr')) return true;
+    } catch {
+      // An incomplete link is not enough to identify an external domain.
+    }
+  }
+  return false;
+}

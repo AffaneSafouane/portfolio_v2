@@ -139,6 +139,46 @@ describe('POST /api/contact', () => {
     expect(sendContactEmail).toHaveBeenCalledWith(expect.objectContaining({ email: 'alice@example.com' }));
   });
 
+  it.each([
+    { email: 'jeffer.ogera3180@probox.my.id', message: 'Bonjour, consultez https://je-partage.online/mon-fichier pour le projet.' },
+    { email: 'alice@example.com', message: 'Bonjour, regardez gopartage.online pour le devis.' },
+    { email: 'alice@example.com', message: 'Bonjour, regardez unpartage.online pour le devis.' },
+    { email: 'alice@example.com', message: 'Robust, high-performance web applications with careful attention to design' },
+    { email: 'alice@example.com', message: 'Bonjour, voici https://example.com/safouane-affane pour votre projet.' },
+  ])('silently drops spam after rate limiting without claiming a deduplication key', async submission => {
+    await expectResponse(await post({ ...payload, ...submission }), 200);
+    expect(upstash.limit).toHaveBeenCalledOnce();
+    expect(upstash.set).not.toHaveBeenCalled();
+    expect(sendContactEmail).not.toHaveBeenCalled();
+  });
+
+  it('silently drops spam when Upstash is unavailable', async () => {
+    upstash.limit.mockRejectedValue(new Error('Redis unavailable'));
+    await expectResponse(await post({ ...payload, email: 'alice@probox.my.id' }), 200);
+    expect(upstash.set).not.toHaveBeenCalled();
+    expect(sendContactEmail).not.toHaveBeenCalled();
+  });
+
+  it('silently drops spam when Upstash is not configured', async () => {
+    delete process.env.UPSTASH_REDIS_REST_TOKEN;
+    await expectResponse(await post({ ...payload, email: 'alice@probox.my.id' }), 200);
+    expect(upstash.redisConstructor).not.toHaveBeenCalled();
+    expect(sendContactEmail).not.toHaveBeenCalled();
+  });
+
+  it('applies rate limiting before silently dropping spam', async () => {
+    upstash.limit.mockResolvedValue({ success: false });
+    await expectResponse(await post({ ...payload, email: 'alice@probox.my.id' }), 429, 'rate_limited', 'Trop de messages ont été envoyés. Réessayez dans quelques minutes.');
+    expect(upstash.set).not.toHaveBeenCalled();
+    expect(sendContactEmail).not.toHaveBeenCalled();
+  });
+
+  it('sends a legitimate quote request normally', async () => {
+    await expectResponse(await post({ ...payload, message: 'Bonjour, pourriez-vous établir un devis pour une application web ?' }), 200);
+    expect(upstash.set).toHaveBeenCalledOnce();
+    expect(sendContactEmail).toHaveBeenCalledOnce();
+  });
+
   it('accepts the Turnstile test hostname only with the test key outside production', async () => {
     vi.stubEnv('NODE_ENV', 'test');
     process.env.TURNSTILE_SECRET_KEY = '1x0000000000000000000000000000000AA';
