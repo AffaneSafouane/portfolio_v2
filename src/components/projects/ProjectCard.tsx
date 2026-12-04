@@ -16,7 +16,7 @@ export function ProjectCard({ project, content, headingLevel = 3, locale = 'fr' 
       <Link href={projectPath(locale, project.slug)} className="group block h-full" aria-label={`${labels.discover} ${content.title}`}>
         {cover ? <ProjectFigure media={cover} compact labels={mediaLabels} /> : null}
         <div className="flex h-full flex-col gap-3 p-6">
-          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+          <div className="flex flex-wrap gap-2 text-base font-semibold">
             <span className="pixel-badge">{project.platform === 'web' ? labels.web : labels.mobile}</span>
             {project.technologies.slice(0, 3).map((technology) => (
               <span key={technology} className="rounded border border-[#6A6A83] px-3 py-1 text-[#D7D7E3]">{technology}</span>
@@ -24,7 +24,7 @@ export function ProjectCard({ project, content, headingLevel = 3, locale = 'fr' 
           </div>
           <Heading className="text-xl font-bold text-foreground group-hover:text-accent-gold group-focus-visible:text-accent-gold [overflow-wrap:anywhere]">{content.title}</Heading>
           <p className="body-copy text-sm">{content.summary}</p>
-          <span className="ui-text mt-auto pt-2 text-xs font-semibold text-accent-cyan group-hover:text-accent-gold group-hover:underline group-focus-visible:text-accent-gold">{labels.readCase} <span aria-hidden="true">→</span></span>
+          <span className="ui-text mt-auto pt-2 text-base font-semibold text-accent-cyan group-hover:text-accent-gold group-hover:underline group-focus-visible:text-accent-gold">{labels.readCase} <span aria-hidden="true">→</span></span>
         </div>
       </Link>
     </SurfaceCard>

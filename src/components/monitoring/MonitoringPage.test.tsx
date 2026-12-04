@@ -4,7 +4,7 @@ import { MonitoringPage } from './MonitoringPage';
 
 it('keeps the editorial sections and source links visible during a total outage', () => {
   const html = renderToStaticMarkup(<MonitoringPage items={[]} />);
-  expect(html).toContain('Développement agentique et veille technologique');
+  expect(html).toContain('Développement agentique, agents IA et pratiques du logiciel et du web.');
   expect(html).toContain('href="#veille-technologique"');
   expect(html).toContain('href="#developpement-agentique"');
   expect(html).toContain('href="#interet-et-enjeux"');
@@ -54,9 +54,27 @@ it('keeps a source-labelled image area when an article has no thumbnail', () => 
 
 it('renders English editorial copy, date and RSS destination', () => {
   const html = renderToStaticMarkup(<MonitoringPage locale="en" items={[]} />);
-  expect(html).toContain('Agentic development and tech monitoring');
+  expect(html).toContain('Agentic development, AI coding agents and software and web practices.');
   expect(html).toContain('href="/en/feed.xml"');
   expect(html).toContain('23 November 2026');
   expect(html).toContain('No recent items are available');
   expect(html).not.toContain('Aucune actualité');
+});
+
+it.each([
+  ['fr', 'Veille', 'Développement agentique, agents IA et pratiques du logiciel et du web.'],
+  ['en', 'Tech monitoring', 'Agentic development, AI coding agents and software and web practices.'],
+] as const)('uses a short pixel H1 and descriptive subtitle on the %s monitoring page', (locale, title, subtitle) => {
+  const html = renderToStaticMarkup(<MonitoringPage locale={locale} items={[]} />);
+  expect(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]).toBe(title);
+  expect(html).toContain(subtitle);
+});
+
+it.each([
+  ['fr', 'La veille'],
+  ['en', 'Technology'],
+] as const)('renders the %s editorial section with a meaningful pixel lead', (locale, lead) => {
+  const html = renderToStaticMarkup(<MonitoringPage locale={locale} items={[]} />);
+  const heading = html.match(/<h2\b[^>]*id="veille-technologique-title"[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? '';
+  expect(heading).toContain(`<span class="pixel-heading-lead">${lead}</span>`);
 });

@@ -19,7 +19,8 @@ export function MonitoringPage({ items, locale = 'fr' }: { items: readonly Monit
     <div className="container mx-auto px-4 py-12 sm:px-6 md:py-20 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-12">
         <header className="space-y-4">
-          <PixelHeading as="h1" long>{copy.title}</PixelHeading>
+          <PixelHeading as="h1">{copy.title}</PixelHeading>
+          <p className="text-lg font-semibold text-foreground">{copy.subtitle}</p>
           <p className="max-w-3xl text-lg leading-relaxed text-[#D7D7E3]">{copy.intro}</p>
           <p className="meta-text text-[#B9B9CB]">{copy.reviewed} : <time dateTime={lastReviewedAt}>{dateFormatter.format(new Date(`${lastReviewedAt}T00:00:00Z`))}</time></p>
         </header>
@@ -33,7 +34,7 @@ export function MonitoringPage({ items, locale = 'fr' }: { items: readonly Monit
 
         {sections.map((section) => (
           <section id={section.id} key={section.id} className="scroll-mt-24 space-y-4 rounded-xl border border-[#6A6A83] bg-surface p-5 sm:p-7" aria-labelledby={`${section.id}-title`}>
-            <PixelHeading as="h2" id={`${section.id}-title`} long>{section.title}</PixelHeading>
+            <PixelHeading as="h2" id={`${section.id}-title`} lead={section.lead}>{section.title}</PixelHeading>
             {section.paragraphs.map((paragraph) => <p key={paragraph} className="leading-7 text-foreground">{paragraph}</p>)}
           </section>
         ))}

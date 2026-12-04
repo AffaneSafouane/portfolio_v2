@@ -3,7 +3,7 @@ import { Fragment } from 'react';
 import { pathFor } from '../../lib/i18n/routing';
 import { getLegalContent, type LegalBlock, type LegalLocale, type LegalPart } from '../../lib/legal/content';
 
-const headingClass = 'pixel-heading-long text-2xl font-semibold text-foreground';
+const headingClass = 'text-2xl font-semibold text-foreground';
 const linkClass = 'inline-link inline-flex min-h-11 min-w-11 max-w-full items-center align-middle';
 
 function LegalText({ parts, locale }: { parts: readonly LegalPart[]; locale: LegalLocale }) {
@@ -39,8 +39,8 @@ export function LegalDocumentPage({ locale, document }: { locale: LegalLocale; d
   }).format(new Date(`${copy.updatedAt}T12:00:00Z`));
 
   return (
-    <article className="container mx-auto max-w-4xl px-4 py-12 leading-8 text-[#D7D7E3] sm:px-6 lg:px-8">
-      <h1 className="pixel-heading-long font-bold text-foreground">{copy.title}</h1>
+    <article className="legal-document container mx-auto max-w-4xl px-4 py-12 leading-8 text-[#D7D7E3] sm:px-6 lg:px-8">
+      <h1 className="text-3xl font-bold text-foreground">{copy.title}</h1>
       <p className="meta-text mt-3">{copy.updatedLabel} : <time dateTime={copy.updatedAt}>{formattedDate}</time></p>
       {copy.intro && <p className="mt-6">{copy.intro}</p>}
 

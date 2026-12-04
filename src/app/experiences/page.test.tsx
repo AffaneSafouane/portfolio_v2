@@ -5,7 +5,8 @@ import ExperiencesPage from '../(fr)/experiences/page';
 describe('/experiences', () => {
   it('présente les interventions puis les stages dans l’ordre antéchronologique', () => {
     const html = renderToStaticMarkup(<ExperiencesPage />);
-    expect(html).toContain('Expériences professionnelles');
+    expect(html).toContain('>Expériences</h1>');
+    expect(html).toContain('Interventions clients, maintenance en production et stages professionnels.');
     expect(html.indexOf('Interventions clients et maintenance en production'))
       .toBeLessThan(html.indexOf('>Stages<'));
     const stages = html.split('>Stages<')[1] ?? '';

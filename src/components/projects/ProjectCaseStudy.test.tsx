@@ -57,3 +57,15 @@ it('rend une étude de cas anglaise avec liens et ancres préservés', () => {
   expect(html).not.toContain('Retour aux projets');
   expect(html).not.toMatch(/[—–]/);
 });
+
+it('keeps a project name pixelated and its descriptive title in the same H1', () => {
+  vi.stubEnv('NODE_ENV', 'production');
+  const project = getProjectBySlug('gestimmo')!;
+  const html = renderToStaticMarkup(<ProjectCaseStudy project={project} content={getProjectContent(project.id)} />);
+  const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+  expect(heading).toContain('<span class="pixel-heading-lead">GestImmo</span>');
+  expect(heading).toContain('Gestion locative pour bailleurs');
+  const section = html.match(/<h2\b[^>]*id="objective-title"[^>]*>([\s\S]*?)<\/h2>/)?.[1] ?? '';
+  expect(section).toContain('<span class="pixel-heading-lead">Objectif</span>');
+  expect(section).toContain('et fonctionnement');
+});

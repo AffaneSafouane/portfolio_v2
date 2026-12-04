@@ -16,17 +16,17 @@ export default function Footer({ locale = 'fr' }: { locale?: Locale }) {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-sm text-[#B9B9CB]">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
                     <div>
-                        <h2 className="ui-text font-semibold text-foreground mb-2">Portfolio</h2>
+                        <h2 className="footer-heading text-foreground mb-2">Portfolio</h2>
                         <p>{footer.description}</p>
                     </div>
 
                     <div>
-                        <h2 className="ui-text font-semibold text-foreground mb-2">{nav.contact}</h2>
+                        <h2 className="footer-heading text-foreground mb-2">{nav.contact}</h2>
                         <ContactEmailReveal label={footer.revealEmail} />
                     </div>
 
                     <div>
-                        <h2 className="ui-text font-semibold text-foreground mb-2">{footer.social}</h2>
+                        <h2 className="footer-heading text-foreground mb-2">{footer.social}</h2>
                         <ul className="space-y-1">
                             <li>
                                 <a

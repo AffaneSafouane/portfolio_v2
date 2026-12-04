@@ -46,10 +46,10 @@ export function ProjectCaseStudy({ project, content, locale = 'fr' }: { project:
 
         <header className="space-y-5">
           <p className="text-sm font-semibold uppercase tracking-wider text-accent-cyan">{labels.caseStudy} - {project.platform === 'web' ? projects.web : projects.mobile}</p>
-          <PixelHeading as="h1" long>{content.title}</PixelHeading>
+          <PixelHeading as="h1" lead={content.title.split(' - ')[0]}>{content.title}</PixelHeading>
           <p className="max-w-3xl text-lg leading-8 text-foreground">{content.lead}</p>
           <p className="max-w-3xl border-l-2 border-accent-red pl-4 leading-7 text-[#D7D7E3]"><span className="font-semibold text-foreground">{labels.frame} : </span>{content.summary}</p>
-          <div className="flex flex-wrap gap-2 text-xs font-semibold">
+          <div className="flex flex-wrap gap-2 text-base font-semibold">
             {project.technologies.map((technology) => <span key={technology} className="pixel-badge" >{technology}</span>)}
           </div>
           {links.length > 0 ? (
@@ -72,12 +72,13 @@ export function ProjectCaseStudy({ project, content, locale = 'fr' }: { project:
         </nav>
 
         <div className="space-y-10">
-          {content.sections.map((section) => (
-            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24 space-y-5 rounded-xl border border-[#6A6A83] bg-surface p-5 sm:p-8">
-              <PixelHeading as="h2" id={`${section.id}-title`} long>{section.title}</PixelHeading>
+          {content.sections.map((section) => {
+            const words = section.title.trim().split(/\s+/);
+            return <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-24 space-y-5 rounded-xl border border-[#6A6A83] bg-surface p-5 sm:p-8">
+              <PixelHeading as="h2" id={`${section.id}-title`} lead={words.length > 2 ? words[0] : undefined}>{section.title}</PixelHeading>
               {section.blocks.map((block, index) => <ContentBlock key={`${section.id}-${index}`} block={block} labels={labels} />)}
-            </section>
-          ))}
+            </section>;
+          })}
         </div>
 
         <p className="mt-10">

@@ -40,12 +40,12 @@ export function HomePage({ locale }: { locale: Locale }) {
       <div className="container mx-auto grid items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:gap-16 lg:px-8">
         <div className="min-w-0 space-y-6">
           <p className="meta-text text-accent-gold">SA / PORTFOLIO</p>
-          <PixelHeading as="h1" className="pixel-heading-lg text-foreground">Safouane AFFANE <span className="mt-3 block text-accent-red">{copy.job}</span></PixelHeading>
+          <div className="space-y-3"><PixelHeading as="h1" className="pixel-heading-lg text-foreground">Safouane AFFANE</PixelHeading><p className="text-2xl font-bold leading-tight text-accent-red sm:text-3xl">{copy.job}</p></div>
           <p className="body-copy max-w-2xl text-lg">{copy.hero}</p>
           <ActionLink href={pathFor(locale, 'projects')}>{copy.seeProjects}</ActionLink>
         </div>
         <SurfaceCard className="relative mx-auto flex aspect-square w-full max-w-[380px] items-center justify-center overflow-hidden border-accent-gold/70 p-6" aria-hidden={brandAssets.avatar ? undefined : true}>
-          {brandAssets.avatar ? <Image src={brandAssets.avatar.src} alt="" width={brandAssets.avatar.width} height={brandAssets.avatar.height} priority className="h-full w-full object-contain [image-rendering:pixelated]" /> : <div className="flex aspect-square w-full max-w-[280px] items-center justify-center border-2 border-dashed border-accent-gold/70 bg-console/60"><span className="pixel-heading text-center text-accent-gold">SA<span className="mt-4 block text-sm text-accent-cyan">&lt;/&gt;</span></span></div>}
+          {brandAssets.avatar ? <Image src={brandAssets.avatar.src} alt="" width={brandAssets.avatar.width} height={brandAssets.avatar.height} priority className="h-full w-full object-contain [image-rendering:pixelated]" /> : <div className="flex aspect-square w-full max-w-[280px] items-center justify-center border-2 border-dashed border-accent-gold/70 bg-console/60"><span className="pixel-heading text-center text-accent-gold">SA<span className="mt-4 block text-base text-accent-cyan">&lt;/&gt;</span></span></div>}
         </SurfaceCard>
       </div>
     </section>

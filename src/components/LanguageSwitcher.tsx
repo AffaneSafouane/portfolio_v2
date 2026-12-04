@@ -16,7 +16,7 @@ export function LanguageSwitcher({ locale, label, french, english, compact = fal
           aria-label={compact ? language.name : undefined}
           aria-current={locale === language.locale ? 'page' : undefined}
           onClick={(event) => { event.currentTarget.href = getLocalizedPath(pathname, language.locale, window.location.hash); }}
-          className="ui-text flex min-h-11 min-w-11 items-center justify-center rounded px-2 text-xs text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-b-2 aria-[current=page]:border-accent-red aria-[current=page]:font-bold aria-[current=page]:text-accent-red"
+          className="ui-text flex min-h-11 min-w-11 items-center justify-center rounded px-2 text-base text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-b-2 aria-[current=page]:border-accent-red aria-[current=page]:font-bold aria-[current=page]:text-accent-red"
         >{compact ? language.locale.toUpperCase() : language.name}</a>
       ))}
     </nav>

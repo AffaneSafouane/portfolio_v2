@@ -24,7 +24,8 @@ describe('English routes', () => {
 
   it('renders all experience anchors and localized case-study links', () => {
     const html = renderToStaticMarkup(<Experiences />);
-    expect(html).toContain('Professional experience');
+    expect(html).toContain('>Experience</h1>');
+    expect(html).toContain('Client work, production maintenance and internships.');
     expect(html).toContain('id="sarl-james-stage"');
     expect(html).toContain('href="/en/projects/le-28"');
     expect(html).toContain('href="/en/projects/gestimmo"');

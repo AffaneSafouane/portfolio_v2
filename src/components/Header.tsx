@@ -50,10 +50,10 @@ export default function Header({ locale, labels }: Props) {
         <div className="flex min-h-18 items-center justify-between gap-2">
           <Link href={pathFor(locale, 'home')} aria-label={labels.homeAria} className="ui-text flex min-h-11 shrink-0 items-center gap-2 rounded text-foreground hover:text-accent-gold">
             {brandAssets.logo ? <Image src={brandAssets.logo.src} alt="" width={brandAssets.logo.width} height={brandAssets.logo.height} className="h-10 w-10 object-contain [image-rendering:pixelated]" priority /> : <span aria-hidden="true" className="flex size-11 items-center justify-center rounded border-2 border-accent-red bg-surface text-lg text-accent-gold">SA</span>}
-            <span className="hidden text-sm font-bold sm:inline lg:text-base">Portfolio</span>
+            <span className="hidden text-base font-bold sm:inline">Portfolio</span>
           </Link>
           <nav className="hidden items-center gap-1 lg:flex" aria-label={locale === 'fr' ? 'Navigation principale' : 'Primary navigation'}>
-            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-2 text-xs text-foreground hover:bg-surface hover:text-accent-gold focus-visible:outline-accent-gold aria-[current=page]:border-b-2 aria-[current=page]:border-accent-red aria-[current=page]:font-bold aria-[current=page]:text-accent-red lg:px-3">{label}</Link>)}
+            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-2 text-base text-foreground hover:bg-surface hover:text-accent-gold focus-visible:outline-accent-gold aria-[current=page]:border-b-2 aria-[current=page]:border-accent-red aria-[current=page]:font-bold aria-[current=page]:text-accent-red lg:px-3">{label}</Link>)}
           </nav>
           <div className="hidden lg:block"><LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} /></div>
           <LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} compact />
@@ -65,7 +65,7 @@ export default function Header({ locale, labels }: Props) {
       {mobileMenuOpen && (
         <div id="mobile-menu" className="max-h-[calc(100vh-4.5rem)] overscroll-contain overflow-y-auto border-t border-surface bg-console px-4 py-4 shadow-lg lg:hidden">
           <nav aria-label={labels.mobileMenu} className="container mx-auto flex flex-col gap-2">
-            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} onClick={() => setMobileMenuOpen(false)} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-4 py-3 text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-l-4 aria-[current=page]:border-accent-red aria-[current=page]:bg-surface aria-[current=page]:text-accent-red">{label}</Link>)}
+            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} onClick={() => setMobileMenuOpen(false)} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-4 py-3 text-base text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-l-4 aria-[current=page]:border-accent-red aria-[current=page]:bg-surface aria-[current=page]:text-accent-red">{label}</Link>)}
           </nav>
         </div>
       )}
