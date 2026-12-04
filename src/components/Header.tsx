@@ -14,7 +14,9 @@ type Props = { locale: Locale; labels: Dictionary['nav'] };
 
 export default function Header({ locale, labels }: Props) {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuState, setMenuState] = useState({ pathname, open: false });
+  if (menuState.pathname !== pathname) setMenuState({ pathname, open: false });
+  const mobileMenuOpen = menuState.pathname === pathname && menuState.open;
   const mobileMenuButton = useRef<HTMLButtonElement>(null);
   const navLinks: { id: PageId; label: string }[] = [
     { id: 'home', label: labels.home },
@@ -24,20 +26,19 @@ export default function Header({ locale, labels }: Props) {
     { id: 'contact', label: labels.contact },
   ];
 
-  useEffect(() => { setMobileMenuOpen(false); }, [pathname]);
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMobileMenuOpen(false);
+        setMenuState({ pathname, open: false });
         mobileMenuButton.current?.focus();
       }
     };
     document.addEventListener('keydown', onEscape);
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onEscape); };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, pathname]);
 
   const active = (id: PageId) => {
     const href = pathFor(locale, id);
@@ -57,7 +58,7 @@ export default function Header({ locale, labels }: Props) {
           </nav>
           <div className="hidden lg:block"><LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} /></div>
           <LanguageSwitcher locale={locale} label={labels.language} french={labels.french} english={labels.english} compact />
-          <button ref={mobileMenuButton} type="button" onClick={() => setMobileMenuOpen((open) => !open)} className="flex size-11 items-center justify-center rounded text-foreground hover:bg-surface hover:text-accent-gold lg:hidden" aria-label={mobileMenuOpen ? labels.closeMenu : labels.openMenu} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu">
+          <button ref={mobileMenuButton} type="button" onClick={() => setMenuState({ pathname, open: !mobileMenuOpen })} className="flex size-11 items-center justify-center rounded text-foreground hover:bg-surface hover:text-accent-gold lg:hidden" aria-label={mobileMenuOpen ? labels.closeMenu : labels.openMenu} aria-expanded={mobileMenuOpen} aria-controls="mobile-menu">
             {mobileMenuOpen ? <HiX className="h-6 w-6" aria-hidden="true" /> : <HiMenu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
@@ -65,7 +66,7 @@ export default function Header({ locale, labels }: Props) {
       {mobileMenuOpen && (
         <div id="mobile-menu" className="max-h-[calc(100vh-4.5rem)] overscroll-contain overflow-y-auto border-t border-surface bg-console px-4 py-4 shadow-lg lg:hidden">
           <nav aria-label={labels.mobileMenu} className="container mx-auto flex flex-col gap-2">
-            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} onClick={() => setMobileMenuOpen(false)} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-4 py-3 text-base text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-l-4 aria-[current=page]:border-accent-red aria-[current=page]:bg-surface aria-[current=page]:text-accent-red">{label}</Link>)}
+            {navLinks.map(({ id, label }) => <Link key={id} href={pathFor(locale, id)} onClick={() => setMenuState({ pathname, open: false })} aria-current={active(id) ? 'page' : undefined} className="ui-text flex min-h-11 items-center rounded px-4 py-3 text-base text-foreground hover:bg-surface hover:text-accent-gold aria-[current=page]:border-l-4 aria-[current=page]:border-accent-red aria-[current=page]:bg-surface aria-[current=page]:text-accent-red">{label}</Link>)}
           </nav>
         </div>
       )}
