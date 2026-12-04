@@ -34,10 +34,8 @@ export default function TurnstileContact({ siteKey, copy, locale }: { siteKey: s
 
   useEffect(() => {
     if (!scriptReady || !siteKey || !containerRef.current || widgetId.current) return;
-    if (!window.turnstile) {
-      setChallengeError(copy.captchaUnavailable);
-      return;
-    }
+    if (!window.turnstile) return;
+    let cancelled = false;
     try {
       widgetId.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
@@ -46,9 +44,12 @@ export default function TurnstileContact({ siteKey, copy, locale }: { siteKey: s
         'error-callback': () => { setToken(null); setChallengeError(copy.captchaUnavailable); },
       });
     } catch {
-      setChallengeError(copy.captchaUnavailable);
+      queueMicrotask(() => {
+        if (!cancelled) setChallengeError(copy.captchaUnavailable);
+      });
     }
     return () => {
+      cancelled = true;
       if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
       widgetId.current = null;
     };
@@ -62,7 +63,10 @@ export default function TurnstileContact({ siteKey, copy, locale }: { siteKey: s
   const unavailable = !siteKey ? copy.formUnavailable : challengeError;
   return (
     <>
-      {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setScriptReady(true)} onError={() => setChallengeError(copy.captchaUnavailable)} />}
+      {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => {
+        if (!window.turnstile) setChallengeError(copy.captchaUnavailable);
+        setScriptReady(true);
+      }} onError={() => setChallengeError(copy.captchaUnavailable)} />}
       <ContactFormComponent copy={copy} locale={locale} captchaToken={token} captchaError={unavailable} onResetCaptcha={resetChallenge}>
         <div ref={containerRef} aria-label={copy.antiSpam} />
         {unavailable && <p role="alert" className="text-accent-red">{unavailable}</p>}

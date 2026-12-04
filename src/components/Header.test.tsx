@@ -4,8 +4,9 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import Header from './Header';
 import { getDictionary } from '../lib/i18n';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/en/projects/gestimmo' }));
-afterEach(cleanup);
+const navigation = vi.hoisted(() => ({ pathname: '/en/projects/gestimmo' }));
+vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
+afterEach(() => { cleanup(); navigation.pathname = '/en/projects/gestimmo'; });
 
 it('uses English navigation and preserves the project slug in language links', () => {
   render(<Header locale="en" labels={getDictionary('en').nav} />);
@@ -28,6 +29,33 @@ it('returns focus to the menu button when Escape closes the mobile menu', () => 
   fireEvent.keyDown(document, { key: 'Escape' });
   expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).toBeNull();
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open menu' }));
+});
+
+it('closes the mobile menu when the pathname changes and lets it reopen on the new page', () => {
+  const { rerender } = render(<Header locale="en" labels={getDictionary('en').nav} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+  expect(screen.getByRole('button', { name: 'Close menu' }).getAttribute('aria-expanded')).toBe('true');
+
+  navigation.pathname = '/en/contact';
+  rerender(<Header locale="en" labels={getDictionary('en').nav} />);
+  expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Open menu' }).getAttribute('aria-expanded')).toBe('false');
+
+  fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+  expect(screen.getByRole('navigation', { name: 'Mobile navigation' })).toBeTruthy();
+});
+
+it('keeps the mobile menu closed when returning to a previously open pathname', () => {
+  const { rerender } = render(<Header locale="en" labels={getDictionary('en').nav} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+
+  navigation.pathname = '/en/contact';
+  rerender(<Header locale="en" labels={getDictionary('en').nav} />);
+  navigation.pathname = '/en/projects/gestimmo';
+  rerender(<Header locale="en" labels={getDictionary('en').nav} />);
+
+  expect(screen.queryByRole('navigation', { name: 'Mobile navigation' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Open menu' }).getAttribute('aria-expanded')).toBe('false');
 });
 
 it('keeps a compact language switcher in the mobile header before the menu opens', () => {
